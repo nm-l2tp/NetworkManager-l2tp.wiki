@@ -34,13 +34,11 @@ Use the _nm-1-0_ branch of this repository, i.e
 git checkout nm-1-0
 ```
 
-The _master_ branch can't be used as it requires libnma from NetworkManager-1.2 or later.
-
 ## NetworkManager on Ubuntu 16.04
 
-Ubuntu 16.04 originally shipped with network-manager-1.1.93 (a developer release-candidate version of NetworkManager 1.2)
+NetworkManager-l2tp 1.2.4 and the _master_ branch now require libnma from NetworkManager-1.2.0 or later.
 
-On Ubuntu 16.04, it is recommended to upgrade the network-manager package to version 1.2.0 or later.
+Ubuntu 16.04 originally shipped with network-manager-1.1.93 (a developer release-candidate version of NetworkManager 1.2), so the NetworkManager package need to be updated to satisfy the libnma >= 1.2.0 dependency.
 
 ## IPsec
 
