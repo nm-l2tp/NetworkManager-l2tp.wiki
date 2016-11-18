@@ -38,7 +38,7 @@ git checkout nm-1-0
 
 NetworkManager-l2tp 1.2.4 and the _master_ branch now require libnma from NetworkManager-1.2.0 or later.
 
-Ubuntu 16.04 originally shipped with network-manager-1.1.93 (a developer release-candidate version of NetworkManager 1.2), so the NetworkManager package need to be updated to satisfy the libnma >= 1.2.0 dependency.
+Ubuntu 16.04 originally shipped with network-manager-1.1.93 (a developer release-candidate version of NetworkManager 1.2), so the NetworkManager package might need to be updated to satisfy the libnma >= 1.2.0 dependency.
 
 ## IPsec
 
