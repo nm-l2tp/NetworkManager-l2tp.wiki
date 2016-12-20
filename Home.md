@@ -1,3 +1,11 @@
+# Older NetworkManager 0.9 or 1.0 based linux distributions
+
+Use the _nm-1-0_ branch of this repository, i.e
+
+```sh
+git checkout nm-1-0
+```
+
 # Ubuntu and Debian known issues
 
 ## Package prerequisites for building and running
@@ -24,15 +32,7 @@ xl2tpd \
 strongswan
 ```
 
-**Note**: if you are not using Ubuntu 16.04, the above dependencies might need to be ammeded slightly.
-
-## Older NetworkManager 0.9 or 1.0 based linux distributions
-
-Use the _nm-1-0_ branch of this repository, i.e
-
-```sh
-git checkout nm-1-0
-```
+**Note**: if you are not using Ubuntu 16.04 or 16.10, the above dependencies might need to be ammeded slightly.
 
 ## NetworkManager on Ubuntu 16.04
 
@@ -55,7 +55,7 @@ sudo apparmor_parser -R /etc/apparmor.d/usr.lib.ipsec.stroke
 
 ## L2TP
 
-In some situations a L2TP connection isn't able to be established with the system xl2tpd package, while it can be established with a locally built xl2tpd installed to /usr/local/ :
+In some situations a L2TP connection isn't able to be established with the system xl2tpd package, while it can be established with a locally built xl2tpd installed to /usr/local/, which involves removing the system xl2tpd and installing the libpcap0.8-dev build dependency :
 
 ```sh
 sudo apt remove xl2tpd
