@@ -43,7 +43,7 @@ strongswan
 ### DNS
 In Ubuntu 17.04 (Zesty Zapus) NetworkManager has switched from DNSMasq to Systemd-resolved for DNS.
 
-Unfortunately - because the PPP interface isn't "managed" by NetworkManager - the VPN DNS servers are discarded and [not used by the systemd-resolve plugin](https://github.com/NetworkManager/NetworkManager/blob/44ecb41593bc627d8f4529e74de4a549cf24a695/src/dns/nm-dns-systemd-resolved.c#L121).
+Unfortunately - because the PPP interface isn't "managed" by NetworkManager - the VPN DNS servers are discarded and [not used by the systemd-resolve plugin](https://bugzilla.gnome.org/show_bug.cgi?id=779087).
 
 The only current solution is to rollback to using DNSMasq:
 
