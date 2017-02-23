@@ -61,13 +61,13 @@ The only current solution is to rollback to using DNSMasq:
 
 NetworkManager-l2tp 1.2.4 and the _master_ branch now require libnma from NetworkManager-1.2.0 or later.
 
-Ubuntu 16.04 originally shipped with network-manager-1.1.93 (a developer release-candidate version of NetworkManager 1.2), so the NetworkManager package might need to be updated to satisfy the libnma >= 1.2.0 dependency.
+Ubuntu 16.04 originally shipped with network-manager-1.1.93 (a developer release-candidate version of NetworkManager 1.2), so please upgrade the network-manager package.
 
 ### strongSwan
 
-With Ubuntu 16.04 (Xenial Xerus) please upgrade to strongswan 5.3.5-1ubuntu3.1 (or later).
+With Ubuntu 16.04 (Xenial Xerus), please upgrade to strongswan 5.3.5-1ubuntu3.1 (or later).
 
-With Ubuntu 16.10 (Yakkety Yak) please upgrade to strongswan 5.3.5-1ubuntu4.1 (or later).
+With Ubuntu 16.10 (Yakkety Yak), please upgrade to strongswan 5.3.5-1ubuntu4.1 (or later).
 
 For Debian and Ubuntu versions < 16.04, strongSwan's `charon` and `stroke` daemons are prevented from performing correctly as child processes under NetworkManager-l2tp due to an [AppArmor name space issue involving NetworkManager](https://bugs.launchpad.net/bugs/1587886) and the AppArmor profiles for `charon` and `stroke`. The simplest workaround is to disable two strongSwan AppArmor profiles :
 
