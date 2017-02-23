@@ -40,8 +40,8 @@ strongswan
 
 **Note**: if you are not using Ubuntu 16.04 or 16.10, the above dependencies might need to be ammeded slightly.
 
-### DNS
-In Ubuntu 17.04 (Zesty Zapus) NetworkManager has switched from DNSMasq to Systemd-resolved for DNS.
+### DNS on Ubuntu 17.04 (Zesty Zapus)
+NetworkManager has switched from DNSMasq to Systemd-resolved for DNS.
 
 Unfortunately - because the PPP interface isn't "managed" by NetworkManager - the VPN DNS servers are discarded and [not used by the systemd-resolve plugin](https://bugzilla.gnome.org/show_bug.cgi?id=779087).
 
@@ -57,7 +57,7 @@ The only current solution is to rollback to using DNSMasq:
 4. Restart network-manager  
 `sudo systemctl restart network-manager.service`
 
-### NetworkManager on Ubuntu 16.04
+### NetworkManager on Ubuntu 16.04 (Xenial Xerus)
 
 NetworkManager-l2tp 1.2.4 and the _master_ branch now require libnma from NetworkManager-1.2.0 or later.
 
