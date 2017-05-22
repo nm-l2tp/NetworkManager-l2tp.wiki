@@ -1,4 +1,4 @@
-The following lists some official and 3rd party repositories with a NetworkManager-l2tp package, it also provides instructions or links on how to install.
+The following lists some official and 3rd party repositories with a NetworkManager-l2tp package, it also provides instructions (or links to instructions) on how to install.
 
 * [Fedora](#fedora)
 * [RHEL 7 and CentOS 7](#red-hat-enterprise-linux-7-and-centos-7)
