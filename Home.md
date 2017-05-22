@@ -1,45 +1,5 @@
 # Known Issues
 
-## Older NetworkManager 0.9 or 1.0 based linux distributions
-
-Use the _nm-1-0_ branch of this repository, i.e
-
-```sh
-git checkout nm-1-0
-```
-
-## Debugging
-
-Issuing sudo `journalctl -b` on the command-line may provide additional hints for the cause of issues.
-
-## Ubuntu and Debian
-
-### Package prerequisites for building and running
-
-Issue the following on the command-line to install the prerequisite packages (note: the backslash character `\` is the shell line continuation character and is safe to copy and paste) :
-
-```sh
-sudo apt install \
-intltool \
-libtool \
-network-manager-dev \
-libnm-util-dev \
-libnm-glib-dev \
-libnm-glib-vpn-dev \
-libnm-gtk-dev \
-libnm-dev \
-libnma-dev \
-ppp-dev \
-libdbus-glib-1-dev \
-libsecret-1-dev \
-libgtk-3-dev \
-libglib2.0-dev \
-xl2tpd \
-strongswan
-```
-
-**Note**: if you are not using Ubuntu 16.04 or 16.10, the above dependencies might need to be ammeded slightly.
-
 ### DNS on Ubuntu 17.04 (Zesty Zapus)
 NetworkManager has switched from DNSMasq to Systemd-resolved for DNS.
 
