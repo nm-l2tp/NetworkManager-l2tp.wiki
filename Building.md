@@ -47,7 +47,7 @@ git checkout nm-1-0
 ```
 
 ## Configuration
-As mentioned in the [README.md](https://github.com/nm-l2tp/network-manager-l2tp#building) file, issue the following for Ubuntu or Debian:
+As mentioned in the [README.md](https://github.com/nm-l2tp/network-manager-l2tp#building) file, issue the following for   Ubuntu or Debian (AMD64, i.e. x86-64):
 ```
 ./autogen.sh
 ./configure \
