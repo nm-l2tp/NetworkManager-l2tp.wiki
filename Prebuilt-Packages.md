@@ -1,4 +1,4 @@
-The following lists some official and 3rd party repositories with a NetworkManager-l2tp package as well as some instructions on how to install.
+The following lists some official and 3rd party repositories with a NetworkManager-l2tp package, it also provides instructions or links on how to install.
 
 * [Fedora](#fedora)
 * [RHEL 7 and CentOS 7](#red-hat-enterprise-linux-7-and-centos-7)
@@ -45,6 +45,13 @@ networkmanager-l2tp package can be found in [Arch User Repository (AUR)](https:/
 * https://aur.archlinux.org/packages/networkmanager-l2tp
 
 ## openSUSE and SUSE Linux Enterprise
+
+For NetworkManager-l2tp to work, please ensure the Wicked service is disabled and NetworkManager service enable:
+
+    sudo systemctl stop wicked
+    sudo systemctl disable wicked
+    sudo systemctl enable NetworkManager
+    sudo systemctl start NetworkManager
 
 Instructions for installing NetworkManager-l2tp-gnome package can be found on the following page :
 
