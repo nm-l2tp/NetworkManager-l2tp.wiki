@@ -1,5 +1,3 @@
-# Pre-built packages
-
 The following lists some official and 3rd party repositories with a NetworkManager-l2tp package as well as some instructions on how to install.
 
 * [Fedora](#fedora)
