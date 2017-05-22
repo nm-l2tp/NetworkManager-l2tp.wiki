@@ -29,7 +29,10 @@ Issue the following to install NetworkManager-l2tp and its GNOME companion packa
     sudo yum install NetworkManager-l2tp-gnome
 
 ## Ubuntu
-For Ubuntu 16.04 and later, add the PPA from https://launchpad.net/~nm-l2tp/+archive/ubuntu/network-manager-l2tp by running:
+For Ubuntu 16.04 and later, add the PPA from :
+* https://launchpad.net/~nm-l2tp/+archive/ubuntu/network-manager-l2tp
+
+by running:
 
     sudo add-apt-repository ppa:nm-l2tp/network-manager-l2tp
     sudo apt update
