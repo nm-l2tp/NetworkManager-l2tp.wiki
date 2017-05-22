@@ -1,6 +1,12 @@
 # Pre-built packages
 
-The following lists some official and 3rd party repositories with a NetworkManager-l2tp package with some instructions on how to install.
+The following lists some official and 3rd party repositories with a NetworkManager-l2tp package as well as some instructions on how to install.
+
+* [Fedora](#fedora)
+* [RHEL 7 and CentOS 7](#red-hat-enterprise-linux-7-and-centos-7)
+* [Ubuntu](#ubuntu)
+* [Arch Linux](#arch-linux)
+* [openSUSE and SUSE Linux Enterprise](#opensuse-and-suse-linux-enterprise)
 
 ## Fedora
 Issue the following to install NetworkManager-l2tp and its GNOME companion package :
@@ -37,7 +43,7 @@ Issue the following to install network-manager-l2tp and its GNOME companion pack
 networkmanager-l2tp package can be found in [Arch User Repository (AUR)](https://wiki.archlinux.org/index.php/Arch_User_Repository) :
 * https://aur.archlinux.org/packages/networkmanager-l2tp
 
-## openSUSE and SLE
+## openSUSE and SUSE Linux Enterprise
 
 Instructions for installing NetworkManager-l2tp-gnome package can be found on the following page :
 
