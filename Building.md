@@ -1,12 +1,12 @@
-The [README.md](https://github.com/nm-l2tp/network-manager-l2tp#networkmananger-l2tp) file in the source code provides some examples for configure script arguments for a number of Linux distributions. This page will show all the steps required primarily for Ubuntu 16.04 (and later) to build and install NetworkManager-l2tp, although it also has notes that are interspersed that are applicable for other Linux distributions or versions.
+This page will show all the steps required primarily for Ubuntu 16.04 (and later) to build and install NetworkManager-l2tp, although it has interspersed notes that are applicable to other Linux distributions and versions.
 
-**Note:** the backslash character `\` that appears in the below examples is the shell line continuation character and is safe to copy and paste to the command-line.
+* [Prerequisites](#prerequisites)
+* [Obtain the source code](#obtain-the-source-code)
+* [Configuration](#configuration)
+* [Building](#building)
+* [Installation](#installation)
 
-* Prerequisites
-* Obtain the source code
-* Configuration
-* Building
-* Installation
+**Note:** the backslash characters `\` that appear in the below examples are shell line continuation characters that are safe to copy and paste to the command-line.
 
 ## Prerequisites
 
