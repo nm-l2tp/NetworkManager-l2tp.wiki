@@ -1,4 +1,4 @@
-This page will show all the steps required primarily on Ubuntu 16.04 (or later) to build and install NetworkManager-l2tp, although it has interspersed notes that are applicable to other Linux distributions and versions.
+This page will show all the required steps primarily on Ubuntu 16.04 (or later) to build and install NetworkManager-l2tp, although it has interspersed notes that are applicable to other Linux distributions and versions.
 
 * [Prerequisites](#prerequisites)
 * [Obtain the source code](#obtain-the-source-code)
