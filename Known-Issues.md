@@ -19,7 +19,7 @@ If you are not sure, or want to confirm which IPsec IKEv1 ciphers your VPN serve
 ENCLIST="5 7/128 7/192 7/256"
 # Hash algorithms: md5=1, sha1=2, sha256=5, sha384=6
 HASHLIST="1 2 5 6"
-# Authentication methods: Pre-Shared Key=1, RSA Signatures=3, Hybrid Mode=64221, XAUTH=65001
+# Authentication methods: Pre-Shared Key=1
 AUTHLIST="1"
 # Diffie-Hellman groups: 1, 2, 5, 14, 15
 GROUPLIST="1 2 5 14 15"
