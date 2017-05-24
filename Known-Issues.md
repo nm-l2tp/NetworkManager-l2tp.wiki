@@ -4,13 +4,57 @@
    + .local domain
    + [NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS](#networkmanager--162-and-systemd-resolved-ignoring-vpn-servers-dns)
 
-## Compatibility with VPN servers using legacy IPsec ciphers
+## Compatibility with VPN servers using legacy IPsec IKEv1 ciphers
 
-NetworkManager-l2tp as of version 1.2.6 (and 1.0.6 in the 1.0.x series) uses the default Libreswan or strongSwan ciphers for the initial proposal.
+NetworkManager-l2tp as of version 1.2.6 (and 1.0.6 in the 1.0.x series) now uses the default Libreswan or strongSwan ciphers for phase 1 and phase 2 of the IPsec IKEv1 tunnel negotiations. This means VPN servers that are using only legacy ciphers that strongSwan or Libreswan now consider broken will result in a failed connection if no user configuration to supplement or override the default ciphers is not used.
 
-See the user specified IPsec cipher suites section in the README.md file for an example of how to supplement the Libreswan or strongSwan default ciphers with your own :
+Please see _User specified IPsec IKEv1 cipher suites_ section in the source code's [README.md](https://github.com/nm-l2tp/network-manager-l2tp#user-specified-ipsec-ikev1-cipher-suites) file for more details and for an example of how to supplement the Libreswan or strongSwan default ciphers with the ones earlier versions of strongSwan and this VPN plug-in used.
 
-* https://github.com/nm-l2tp/network-manager-l2tp#user-specified-ipsec-ikev1-cipher-suites
+If you are not sure, or want to confirm which IPsec IKEv1 ciphers your VPN server server supports, install the `ike-scan` package which most Linux distributions provide and then run the following script : 
+
+```sh
+#!/bin/sh
+
+# Encryption algorithms: 3DES=5, AES/128=7/128, AES/192=7/192 and AES/256=7/256
+ENCLIST="5 7/128 7/192 7/256"
+# Hash algorithms: MD5=1, SHA1=2, SHA256=5, SHA384=6
+HASHLIST="1 2 5 6"
+# Authentication methods: Pre-Shared Key=1, RSA Signatures=3, Hybrid Mode=64221 XAUTH=65001
+AUTHLIST="1"
+# Diffie-Hellman groups: 1, 2, 5, 14, 15
+GROUPLIST="1 2 5 14 15"
+
+for ENC in $ENCLIST; do
+   for HASH in $HASHLIST; do
+      for AUTH in $AUTHLIST; do
+         for GROUP in $GROUPLIST; do
+            echo ike-scan --trans=$ENC,$HASH,$AUTH,$GROUP -M "$@"
+            ike-scan --trans=$ENC,$HASH,$AUTH,$GROUP -M "$@"
+         done
+      done
+   done
+done
+```
+
+Let's assume the above script is called `ike-scan.sh`, to run the script, issue something like the following on the command-line. A few notes; any IPsec service needs to be stopped as `ike-scan` needs UDP port 500 to be free. Replace `123.54.76.9` in the below with your VPN server and we'll grep for `SA` (i.e. IPSec Security Association) which is the main thing we are interested in.
+
+```sh
+sudo ipsec stop
+chmod a+rx ./ike-scan.sh
+sudo ./ike-scan.sh 123.54.76.9 | grep SA
+```
+
+It may take a few minutes for the script to run, but the output will look something like:
+```
+  SA=(Enc=3DES Hash=SHA1 Auth=PSK Group=2:modp1024 LifeType=Seconds LifeDuration(4)=0x00007080)
+  SA=(Enc=AES Hash=SHA1 Auth=PSK Group=14:modp2048 KeyLength=128 LifeType=Seconds LifeDuration(4)=0x00007080
+```
+
+From the above script output example, it would mean the following phase 1 & 2 algorithms options could be set in the IPsec dialog box advance options:
+
+* **Phase1 Algorithms:** aes128-sha1-modp1024,3des-sha1-modp1024
+* **Phase2 Algorithms:** aes128-sha1,3des-md5
+
 
 ### NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS
 
