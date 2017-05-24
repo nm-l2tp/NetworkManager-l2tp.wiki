@@ -47,12 +47,12 @@ sudo ./ike-scan.sh 123.54.76.9 | grep SA
 It may take a few minutes for the script to run, but the output will look something like:
 ```
   SA=(Enc=3DES Hash=SHA1 Auth=PSK Group=2:modp1024 LifeType=Seconds LifeDuration(4)=0x00007080)
-  SA=(Enc=AES Hash=SHA1 Auth=PSK Group=14:modp1024 KeyLength=128 LifeType=Seconds LifeDuration(4)=0x00007080
+  SA=(Enc=AES Hash=SHA1 Auth=PSK Group=14:modp2048 KeyLength=128 LifeType=Seconds LifeDuration(4)=0x00007080
 ```
 
 From the above script output example, it would mean the following phase 1 & 2 algorithms options could be set in the IPsec dialog box advance options:
 
-* **Phase1 Algorithms:** aes128-sha1-modp1024,3des-sha1-modp1024
+* **Phase1 Algorithms:** aes128-sha1-modp2048,3des-sha1-modp1024
 * **Phase2 Algorithms:** aes128-sha1,3des-md5
 
 In some cases with strongSwan, you may need to put an exclamation mark (`!`) at the end of the phase 1 or 2 settings to override and not just supplement the default ciphers. For example with a Cisco Unity VPN server, use:
