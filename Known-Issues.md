@@ -10,7 +10,7 @@ NetworkManager-l2tp as of version 1.2.6 (and 1.0.6 in the 1.0.x series) now use 
 
 Please see _User specified IPsec IKEv1 cipher suites_ section in the source code's [README.md](https://github.com/nm-l2tp/network-manager-l2tp#user-specified-ipsec-ikev1-cipher-suites) file for more details and for an example of how to supplement the Libreswan or strongSwan default ciphers with the ones earlier versions of strongSwan and this VPN plug-in used.
 
-If you are not sure, or want to confirm which IPsec IKEv1 ciphers your VPN server server supports, install the `ike-scan` package which most Linux distributions provide and then run the following script : 
+If you are not sure, or want to confirm which IPsec IKEv1 ciphers your VPN server server supports, install the `ike-scan` package which most Linux distributions provide and then run the following script (with details how below the script) : 
 
 ```sh
 #!/bin/sh
