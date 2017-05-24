@@ -6,7 +6,7 @@
 
 ## Compatibility with VPN servers using legacy IPsec IKEv1 ciphers
 
-NetworkManager-l2tp as of version 1.2.6 (and 1.0.6 in the 1.0.x series) now uses the default Libreswan or strongSwan ciphers for phase 1 and phase 2 of the IPsec IKEv1 tunnel negotiations. This means VPN servers that are using only legacy ciphers that strongSwan or Libreswan now consider broken will result in a failed connection if no user configuration to supplement or override the default ciphers is done.
+NetworkManager-l2tp as of version 1.2.6 (and 1.0.6 in the 1.0.x series) now uses the default Libreswan or strongSwan ciphers for phase 1 and phase 2 of the IPsec IKEv1 tunnel negotiations. This means VPN servers that are using only legacy ciphers that strongSwan or Libreswan now consider broken will result in a failed connection if no user NetworkManager-l2tp configuration to supplement or override the default ciphers is done.
 
 Please see _User specified IPsec IKEv1 cipher suites_ section in the source code's [README.md](https://github.com/nm-l2tp/network-manager-l2tp#user-specified-ipsec-ikev1-cipher-suites) file for more details and for an example of how to supplement the Libreswan or strongSwan default ciphers with the ones earlier versions of strongSwan and this VPN plug-in used.
 
