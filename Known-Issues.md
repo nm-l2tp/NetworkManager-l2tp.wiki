@@ -10,8 +10,7 @@ NetworkManager-l2tp as of version 1.2.6 (and 1.0.6 in the 1.0.x series) uses the
 
 See the user specified IPsec cipher suites section in the README.md file for an example of how to supplement the Libreswan or strongSwan default ciphers with your own :
 
-    https://github.com/nm-l2tp/network-manager-l2tp#user-specified-ipsec-ikev1-cipher-suites
-
+* https://github.com/nm-l2tp/network-manager-l2tp#user-specified-ipsec-ikev1-cipher-suites
 
 ### NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS
 
