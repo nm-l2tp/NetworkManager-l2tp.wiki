@@ -47,7 +47,7 @@ sudo ./ike-scan.sh 123.54.76.9 | grep SA
 It may take a few minutes for the script to run, but the output will look something like:
 ```
   SA=(Enc=3DES Hash=SHA1 Auth=PSK Group=2:modp1024 LifeType=Seconds LifeDuration(4)=0x00007080)
-  SA=(Enc=AES Hash=SHA1 Auth=PSK Group=14:modp2048 KeyLength=128 LifeType=Seconds LifeDuration(4)=0x00007080
+  SA=(Enc=AES Hash=SHA1 Auth=PSK Group=14:modp1024 KeyLength=128 LifeType=Seconds LifeDuration(4)=0x00007080
 ```
 
 From the above script output example, it would mean the following phase 1 & 2 algorithms options could be set in the IPsec dialog box advance options:
