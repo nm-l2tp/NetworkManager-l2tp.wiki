@@ -15,11 +15,11 @@ If you are not sure, or want to confirm which IPsec IKEv1 ciphers your VPN serve
 ```sh
 #!/bin/sh
 
-# Encryption algorithms: 3DES=5, AES/128=7/128, AES/192=7/192 and AES/256=7/256
+# Encryption algorithms: 3des=5, aes128=7/128, aes192=7/192, aes256=7/256
 ENCLIST="5 7/128 7/192 7/256"
-# Hash algorithms: MD5=1, SHA1=2, SHA256=5, SHA384=6
+# Hash algorithms: md5=1, sha1=2, sha256=5, sha384=6
 HASHLIST="1 2 5 6"
-# Authentication methods: Pre-Shared Key=1, RSA Signatures=3, Hybrid Mode=64221 XAUTH=65001
+# Authentication methods: Pre-Shared Key=1, RSA Signatures=3, Hybrid Mode=64221, XAUTH=65001
 AUTHLIST="1"
 # Diffie-Hellman groups: 1, 2, 5, 14, 15
 GROUPLIST="1 2 5 14 15"
