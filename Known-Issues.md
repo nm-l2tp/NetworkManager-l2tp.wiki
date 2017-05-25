@@ -1,8 +1,10 @@
 * [Compatibility with VPN servers using legacy IPsec ciphers](#compatibility-with-vpn-servers-using-legacy-ipsec-ikev1-ciphers)
-* Orphaned pppd processes
+  + [Querying VPN server for supported IPsec IKEv1 ciphers](#querying-vpn-server-for-supported-ipsec-ikev1-ciphers)
+  + [Overriding and not just supplementing the default ciphers](#overriding-and-not-just-supplementing-the-default-ciphers)
+* [Orphaned pppd process](#orphaned-pppd-process)
 * DNS resolution issues
-   + .local domain
-   + [NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS](#networkmanager--162-and-systemd-resolved-ignoring-vpn-servers-dns)
+  + .local domain
+  + [NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS](#networkmanager--162-and-systemd-resolved-ignoring-vpn-servers-dns)
 
 ## Compatibility with VPN servers using legacy IPsec IKEv1 ciphers
 
@@ -10,6 +12,7 @@ NetworkManager-l2tp as of version 1.2.6 (and 1.0.6 in the 1.0.x series) now use 
 
 Please see _User specified IPsec IKEv1 cipher suites_ section in the source code's [README.md](https://github.com/nm-l2tp/network-manager-l2tp#user-specified-ipsec-ikev1-cipher-suites) file for more details and for an example of how to supplement the Libreswan or strongSwan default ciphers with the ones earlier versions of strongSwan and this VPN plug-in used.
 
+### Querying VPN server for supported IPsec IKEv1 ciphers
 If you are not sure, or want to confirm which IPsec IKEv1 ciphers your VPN server server supports, install the `ike-scan` package which most Linux distributions provide and then run the following script (with further details on how below the script) : 
 
 ```sh
@@ -44,7 +47,7 @@ chmod a+rx ./ike-scan.sh
 sudo ./ike-scan.sh 123.54.76.9 | grep SA
 ```
 
-It may take a few minutes for the script to run, but the output will look something like:
+It may take a few minutes for the script to run and the output shall look something like:
 ```
   SA=(Enc=3DES Hash=SHA1 Auth=PSK Group=2:modp1024 LifeType=Seconds LifeDuration(4)=0x00007080)
   SA=(Enc=AES Hash=SHA1 Auth=PSK Group=14:modp2048 KeyLength=128 LifeType=Seconds LifeDuration(4)=0x00007080
@@ -55,9 +58,16 @@ From the above script output example, it would mean the following phase 1 & 2 al
 * **Phase1 Algorithms:** aes128-sha1-modp2048,3des-sha1-modp1024
 * **Phase2 Algorithms:** aes128-sha1,3des-md5
 
-In some cases with strongSwan, you may need to put an exclamation mark (`!`) at the end of the phase 1 or 2 settings to override and not just supplement the default ciphers. For example with a Cisco Unity VPN server, use:
+### Overriding and not just supplementing the default ciphers
+In some cases you may need to put an exclamation mark (`!`) at the end of the phase 1 or 2 settings to override and not just supplement the default ciphers. For example with a Cisco Unity VPN server, use:
 * **Phase1 Algorithms:** aes128-sha1-modp1024,3des-sha1-modp1024!
 * **Phase2 Algorithms:** aes128-sha1,3des-md5
+
+## Orphaned pppd process
+
+With xl2tpd ≤ 1.3.6 (or Linux distributions' xl2tpd packages that don't have xl2tpd [commit# a193e02](https://github.com/xelerance/xl2tpd/commit/a193e02c741168a9b9072b523f2d6faf14a049da) backported which fixes a NULL-pointer deference), a pppd process may be left behind when tearing down a VPN connection because the parent xl2tpd process crashes before it gets around to reaping the child pppd process.
+
+Ubuntu 16.04 and 16.10 have xl2tpd 1.3.6 updated packages that contain the fix ([Ubuntu bug#1677990](https://bugs.launchpad.net/ubuntu/+source/xl2tpd/+bug/1677990)).
 
 ### NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS
 
