@@ -85,7 +85,7 @@ sudo ln -s /etc/apparmor.d/usr.lib.ipsec.stroke /etc/apparmor.d/disable/
 sudo apparmor_parser -R /etc/apparmor.d/usr.lib.ipsec.stroke
 ```
 
-### EAP: peer reports authentication failure
+## EAP: peer reports authentication failure
 
 If you see `EAP: peer reports authentication failure` in the `journalctl` output, a system log file or `sudo /usr/libexec/nm-l2tp-service --debug` output, then in the VPN connection's PPP Settings dialog box, untick EAP in the authentication methods list.
 
