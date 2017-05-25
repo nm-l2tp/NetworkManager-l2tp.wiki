@@ -13,6 +13,7 @@ This page will show all the required steps primarily on Ubuntu 16.04 (or later) 
 Issue the following on the command-line to install the prerequisite build-time and run-time packages :
 ```
 sudo apt install \
+build-essential \
 git \
 intltool \
 libtool \
