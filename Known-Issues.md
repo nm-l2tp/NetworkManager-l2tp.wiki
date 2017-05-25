@@ -67,13 +67,13 @@ In some cases you may need to put an exclamation mark (`!`) at the end of the ph
 
 With xl2tpd ≤ 1.3.6 (or Linux distributions' xl2tpd packages that don't have xl2tpd [commit# a193e02](https://github.com/xelerance/xl2tpd/commit/a193e02c741168a9b9072b523f2d6faf14a049da) backported which fixes a NULL-pointer deference), a pppd process will be left behind when tearing down a VPN connection because the parent xl2tpd process crashes before it gets around to reaping the child pppd process.
 
-Ubuntu 16.04 and 16.10 have xl2tpd 1.3.6 updated packages that contain the fix ([Ubuntu bug#1677990](https://bugs.launchpad.net/ubuntu/+source/xl2tpd/+bug/1677990)).
+Ubuntu 16.04 and 16.10 have xl2tpd 1.3.6 updated packages that contain the fix ([Ubuntu bug# 1677990](https://bugs.launchpad.net/ubuntu/+source/xl2tpd/+bug/1677990)).
 
 ### NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS
 
 NetworkManager 1.6 introduced support for the systemd-resolved local DNS forwarder backend.
 
-Some Linux distributions have switched from DNSMasq to Systemd-resolved for DNS. Unfortunately with NetworkManager ≤ 1.6.2 because the _ppp_ interfaces isn't _"managed"_ by NetworkManager the VPN server's DNS configuration was being ignored as described in [bug# 779087 on bugzilla.gnome.org](https://bugzilla.gnome.org/show_bug.cgi?id=779087).
+Some Linux distributions have switched from DNSMasq to Systemd-resolved for DNS. Unfortunately with NetworkManager ≤ 1.6.2 because the _ppp_ interfaces isn't _"managed"_ by NetworkManager the VPN server's DNS configuration was being ignored as described in [GNOME bug# 779087](https://bugzilla.gnome.org/show_bug.cgi?id=779087).
 
 A workaround is to rollback to using DNSMasq:
 
