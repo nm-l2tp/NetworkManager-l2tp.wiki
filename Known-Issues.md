@@ -72,10 +72,6 @@ With xl2tpd ≤ 1.3.6 (or Linux distributions' xl2tpd packages that don't have x
 Ubuntu 16.04 and 16.10 have xl2tpd 1.3.6 updated packages that contains the fix ([Ubuntu bug# 1677990](https://bugs.launchpad.net/ubuntu/+source/xl2tpd/+bug/1677990)).
 
 ## Ubuntu AppArmor issue with strongSwan
-With Ubuntu 16.04 (Xenial Xerus), please upgrade to strongswan 5.3.5-1ubuntu3.1 (or later).
-
-With Ubuntu 16.10 (Yakkety Yak), please upgrade to strongswan 5.3.5-1ubuntu4.1 (or later).
-
 For Ubuntu versions < 16.04, strongSwan's `charon` and `stroke` daemons are prevented from performing correctly as child processes under NetworkManager-l2tp due to an [AppArmor name space issue involving NetworkManager](https://bugs.launchpad.net/bugs/1587886) and the AppArmor profiles for `charon` and `stroke`. The simplest workaround is to disable the `charon` and `stroke` AppArmor profiles :
 
 ```
@@ -84,6 +80,12 @@ sudo apparmor_parser -R /etc/apparmor.d/usr.lib.ipsec.charon
 sudo ln -s /etc/apparmor.d/usr.lib.ipsec.stroke /etc/apparmor.d/disable/
 sudo apparmor_parser -R /etc/apparmor.d/usr.lib.ipsec.stroke
 ```
+
+With Ubuntu 16.04 (Xenial Xerus), the issue is fixed with an upgrade to strongswan 5.3.5-1ubuntu3.1 (or later).
+
+With Ubuntu 16.10 (Yakkety Yak), the issue is fixed with an upgrade to strongswan 5.3.5-1ubuntu4.1 (or later).
+
+With Ubuntu 17.04 and later, there is no strongSwan AppArmor issue.
 
 ## EAP: peer reports authentication failure
 
