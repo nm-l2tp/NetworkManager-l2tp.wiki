@@ -1,13 +1,14 @@
-* [Compatibility with VPN servers using legacy IPsec ciphers](#compatibility-with-vpn-servers-using-legacy-ipsec-ikev1-ciphers)
+* IPsec IKEv1 ciphers
+  + [Compatibility with VPN servers using legacy IPsec ciphers](#compatibility-with-vpn-servers-using-legacy-ipsec-ikev1-ciphers)
   + [Querying VPN server for supported IPsec IKEv1 ciphers](#querying-vpn-server-for-supported-ipsec-ikev1-ciphers)
   + [Overriding and not just supplementing the default ciphers](#overriding-and-not-just-supplementing-the-default-ciphers)
 * [Orphaned pppd process](#orphaned-pppd-process)
 * DNS resolution issues
-  + .local domain
+  + [.local hostname resolution](#local-hostname-resolution)
   + [NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS](#networkmanager--162-and-systemd-resolved-ignoring-vpn-servers-dns)
 
-## Compatibility with VPN servers using legacy IPsec IKEv1 ciphers
-
+## IPsec IKEv1 ciphers
+### Compatibility with VPN servers using legacy IPsec IKEv1 ciphers
 NetworkManager-l2tp as of version 1.2.6 (and 1.0.6 in the 1.0.x series) now use the default Libreswan or strongSwan ciphers for phase 1 and phase 2 of the IPsec IKEv1 tunnel negotiations. This means VPN servers that are using only legacy ciphers that strongSwan or Libreswan now consider broken will result in a failed connection if no NetworkManager-l2tp user configuration to supplement or override the default ciphers is done.
 
 Please see _User specified IPsec IKEv1 cipher suites_ section in the source code's [README.md](https://github.com/nm-l2tp/network-manager-l2tp#user-specified-ipsec-ikev1-cipher-suites) file for more details and for an example of how to supplement the Libreswan or strongSwan default ciphers with the ones earlier versions of strongSwan and this VPN plug-in used.
@@ -64,15 +65,24 @@ In some cases you may need to put an exclamation mark (`!`) at the end of the ph
 * **Phase2 Algorithms:** aes128-sha1,3des-md5
 
 ## Orphaned pppd process
-
 With xl2tpd ≤ 1.3.6 (or Linux distributions' xl2tpd packages that don't have xl2tpd [commit# a193e02](https://github.com/xelerance/xl2tpd/commit/a193e02c741168a9b9072b523f2d6faf14a049da) backported which fixes a NULL-pointer deference), a pppd process will be left behind when tearing down a VPN connection because the parent xl2tpd process crashes before it gets around to reaping the child pppd process.
 
 Ubuntu 16.04 and 16.10 have xl2tpd 1.3.6 updated packages that contains the fix ([Ubuntu bug# 1677990](https://bugs.launchpad.net/ubuntu/+source/xl2tpd/+bug/1677990)).
 
+#DNS resolution issues
+### .local hostname resolution
+There are unfortunately many Microsoft Windows networks that still use `.local` for internal hostnames that are resolved using _unicast_ DNS even though Microsoft no longer recommends using `.local`. The use of _unicast_ DNS for resolving `.local` has fallen into disfavor as mobile devices, printers and other devices supporting Zeroconf (aka Bonjour) have become increasingly common and they use _multicast_ DNS (mDNS) for resolving hostnames ending in `.local`.
+
+In `/etc/nsswitch.conf` most Linux distributions put `mdns4_minimal` ahead of `dns` in the `hosts:` line which often looks something like:
+```
+hosts:    files mdns4_minimal [NOTFOUND=return] dns
+```
+With the above `nsswitch.conf` hosts configuration, `.local` hostname resolution will return NOTFOUND if the hostname can not be found in mDNS.
+
+If you must VPN to a network using `.local` with _unicast_ DNS, one workaround is to to move `dns` before `mdns4_minimal` in the `hosts:` line.
+
 ### NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS
-
 NetworkManager 1.6 introduced support for the systemd-resolved local DNS forwarder backend.
-
 Some Linux distributions have switched from DNSMasq to Systemd-resolved for DNS. Unfortunately with NetworkManager ≤ 1.6.2 because the _ppp_ interfaces isn't _"managed"_ by NetworkManager the VPN server's DNS configuration was being ignored as described in [GNOME bug# 779087](https://bugzilla.gnome.org/show_bug.cgi?id=779087).
 
 A workaround is to rollback to using DNSMasq:
