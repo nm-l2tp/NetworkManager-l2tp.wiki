@@ -4,7 +4,7 @@ The following lists some official and 3rd party repositories with a NetworkManag
 * [RHEL 7 and CentOS 7](#red-hat-enterprise-linux-7-and-centos-7)
 * [Ubuntu](#ubuntu)
 * [Arch Linux](#arch-linux)
-* [openSUSE and SUSE Linux Enterprise](#opensuse-and-suse-linux-enterprise)
+* [openSUSE and SUSE Linux Enterprise Server](#opensuse-and-suse-linux-enterprise-server)
 
 ## Fedora
 Issue the following to install NetworkManager-l2tp and its GNOME companion package :
@@ -44,14 +44,7 @@ Issue the following to install network-manager-l2tp and its GNOME companion pack
 networkmanager-l2tp package can be found in [Arch User Repository (AUR)](https://wiki.archlinux.org/index.php/Arch_User_Repository) :
 * https://aur.archlinux.org/packages/networkmanager-l2tp
 
-## openSUSE and SUSE Linux Enterprise
-
-For NetworkManager-l2tp to work, please ensure the Wicked service is disabled and NetworkManager service enable:
-
-    sudo systemctl stop wicked
-    sudo systemctl disable wicked
-    sudo systemctl enable NetworkManager
-    sudo systemctl start NetworkManager
+## openSUSE and SUSE Linux Enterprise Server
 
 Instructions for installing NetworkManager-l2tp-gnome package can be found on the following page :
 
