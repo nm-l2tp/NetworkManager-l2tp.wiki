@@ -89,7 +89,7 @@ With Ubuntu 17.04 and later, there is no strongSwan AppArmor issue.
 
 ## EAP: peer reports authentication failure
 
-If you see `EAP: peer reports authentication failure` in the `journalctl` output, a system log file or `sudo /usr/libexec/nm-l2tp-service --debug` output, then in the VPN connection's PPP Settings dialog box, untick EAP in the authentication methods list.
+If you see `EAP: peer reports authentication failure` in the `journalctl` output, a system log file or `sudo /usr/libexec/nm-l2tp-service --debug` output, then in the VPN connection's PPP Settings dialog box, untick `EAP` in the authentication methods list. In some situations, the `Use Point-to-Point encryption (MPPE)` checkbox may need to be ticked also.
 
 ## DNS resolution issues
 ### .local hostname resolution
