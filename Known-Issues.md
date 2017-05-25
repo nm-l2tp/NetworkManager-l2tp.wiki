@@ -2,6 +2,7 @@
   + [Compatibility with VPN servers using legacy IPsec ciphers](#compatibility-with-vpn-servers-using-legacy-ipsec-ikev1-ciphers)
   + [Querying VPN server for supported IPsec IKEv1 ciphers](#querying-vpn-server-for-supported-ipsec-ikev1-ciphers)
   + [Overriding and not just supplementing the default ciphers](#overriding-and-not-just-supplementing-the-default-ciphers)
+  + [KDE Plasma-nm l2tp frontend and IPsec IKEv1 ciphers](#kde-plasma-nm-l2tp-frontend-and-ipsec-ikev1-ciphers)
 * [Orphaned pppd process](#orphaned-pppd-process)
 * [EAP: peer reports authentication failure](#eap-peer-reports-authentication-failure)
 * DNS resolution issues
@@ -66,6 +67,9 @@ From the above example script output, it would mean the following phase 1 & 2 al
 In some cases you may need to put an exclamation mark (`!`) at the end of the phase 1 or 2 settings to override and not just supplement the default ciphers. For example with a Cisco Unity VPN server, use:
 * **Phase1 Algorithms:** aes128-sha1-modp1024,3des-sha1-modp1024!
 * **Phase2 Algorithms:** aes128-sha1,3des-md5
+
+### KDE Plasma-nm l2tp frontend and IPsec IKEv1 ciphers
+As as the time of writing this page, the [KDE Plasma-nm](https://github.com/KDE/plasma-nm/tree/master/vpn/l2tp) front end for NetworkManager-l2tp doesn't have text boxes for user defined IPsec phase 1 and 2 algorithms.
 
 ## Orphaned pppd process
 With xl2tpd ≤ 1.3.6 (or Linux distributions' xl2tpd packages that don't have xl2tpd [commit# a193e02](https://github.com/xelerance/xl2tpd/commit/a193e02c741168a9b9072b523f2d6faf14a049da) backported which fixes a NULL-pointer deference bug), a pppd process will be left behind when tearing down a VPN connection because the parent xl2tpd process crashes before it gets around to reaping the child pppd process.
