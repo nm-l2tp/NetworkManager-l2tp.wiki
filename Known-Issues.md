@@ -4,6 +4,7 @@
   + [Overriding and not just supplementing the default ciphers](#overriding-and-not-just-supplementing-the-default-ciphers)
 * [Orphaned pppd process](#orphaned-pppd-process)
 * [Ubuntu AppArmor issue with strongSwan](#ubuntu-apparmor-issue-with-strongswan)
+* [EAP: peer reports authentication failure]()
 * DNS resolution issues
   + [.local hostname resolution](#local-hostname-resolution)
   + [NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS](#networkmanager--162-and-systemd-resolved-ignoring-vpn-servers-dns)
@@ -83,6 +84,10 @@ sudo apparmor_parser -R /etc/apparmor.d/usr.lib.ipsec.charon
 sudo ln -s /etc/apparmor.d/usr.lib.ipsec.stroke /etc/apparmor.d/disable/
 sudo apparmor_parser -R /etc/apparmor.d/usr.lib.ipsec.stroke
 ```
+
+### EAP: peer reports authentication failure
+
+If you see `EAP: peer reports authentication failure` in the `journalctl` output, a system log file or `sudo /usr/libexec/nm-l2tp-service --debug` output, then in the VPN connection's PPP Settings dialog box, untick EAP in the authentication methods list.
 
 ## DNS resolution issues
 ### .local hostname resolution
