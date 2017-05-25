@@ -48,13 +48,13 @@ chmod a+rx ./ike-scan.sh
 sudo ./ike-scan.sh 123.54.76.9 | grep SA
 ```
 
-It may take a few minutes for the script to run and the output shall look something like:
+It may take a few minutes for the script to run to completion and the output shall look something like:
 ```
   SA=(Enc=3DES Hash=SHA1 Auth=PSK Group=2:modp1024 LifeType=Seconds LifeDuration(4)=0x00007080)
   SA=(Enc=AES Hash=SHA1 Auth=PSK Group=14:modp2048 KeyLength=128 LifeType=Seconds LifeDuration(4)=0x00007080
 ```
 
-From the above script output example, it would mean the following phase 1 & 2 algorithms options could be set in the IPsec dialog box advance options:
+From the above example script output, it would mean the following phase 1 & 2 algorithms options could be set in the IPsec dialog box advanced options:
 
 * **Phase1 Algorithms:** aes128-sha1-modp2048,3des-sha1-modp1024
 * **Phase2 Algorithms:** aes128-sha1,3des-md5
