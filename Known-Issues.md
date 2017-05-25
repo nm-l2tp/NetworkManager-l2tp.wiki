@@ -4,7 +4,7 @@
   + [Overriding and not just supplementing the default ciphers](#overriding-and-not-just-supplementing-the-default-ciphers)
 * [Orphaned pppd process](#orphaned-pppd-process)
 * [Ubuntu AppArmor issue with strongSwan](#ubuntu-apparmor-issue-with-strongswan)
-* [EAP: peer reports authentication failure]()
+* [EAP: peer reports authentication failure](#eap-peer-reports-authentication-failure)
 * DNS resolution issues
   + [.local hostname resolution](#local-hostname-resolution)
   + [NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS](#networkmanager--162-and-systemd-resolved-ignoring-vpn-servers-dns)
