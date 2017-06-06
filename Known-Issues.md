@@ -69,7 +69,7 @@ In some cases you may need to put an exclamation mark (`!`) at the end of the ph
 * **Phase2 Algorithms:** aes128-sha1,3des-md5
 
 ### KDE Plasma-nm l2tp frontend and IPsec IKEv1 ciphers
-[KDE Plasma-nm](https://github.com/KDE/plasma-nm/tree/master/vpn/l2tp) front end for NetworkManager-l2tp currently doesn't have text boxes for user defined IPsec phase 1 and 2 algorithms, [KDE Bug#380859](https://bugs.kde.org/show_bug.cgi?id=380859), but a patch has been accepted.
+[KDE Plasma-nm](https://github.com/KDE/plasma-nm/tree/master/vpn/l2tp) front end for NetworkManager-l2tp currently doesn't have text boxes for user defined IPsec phase 1 and 2 algorithms, [KDE bug# 380859](https://bugs.kde.org/show_bug.cgi?id=380859), but a patch has been accepted.
 
 Current KDE workarounds for IPsec phase 1 and 2 algorithms support include:
 * edit the VPN connection with GNOME based `/usr/bin/nm-connection-editor`
