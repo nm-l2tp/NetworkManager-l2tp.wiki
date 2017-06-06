@@ -64,7 +64,7 @@ From the above example script output, it would mean the following phase 1 & 2 al
 * **Phase2 Algorithms:** aes128-sha1,3des-md5
 
 ### Overriding and not just supplementing the default ciphers
-In some cases you may need to put an exclamation mark (`!`) at the end of the phase 1 or 2 settings to override and not just supplement the default ciphers. For example with a Cisco Unity VPN server, use:
+In some cases you may need to put an exclamation mark (`!`) at the end of the phase 1 or 2 settings to override and not just supplement the default ciphers. For example, some Cisco Unity VPN servers may require:
 * **Phase1 Algorithms:** aes128-sha1-modp1024,3des-sha1-modp1024!
 * **Phase2 Algorithms:** aes128-sha1,3des-md5
 
