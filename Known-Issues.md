@@ -72,7 +72,7 @@ In some cases you may need to put an exclamation mark (`!`) at the end of the ph
 [KDE Plasma-nm](https://github.com/KDE/plasma-nm/tree/master/vpn/l2tp) front end for NetworkManager-l2tp currently doesn't have text boxes for user defined IPsec phase 1 and 2 algorithms, [KDE bug# 380859](https://bugs.kde.org/show_bug.cgi?id=380859), but a patch has been accepted.
 
 Current KDE workarounds for IPsec phase 1 and 2 algorithms support include:
-* edit the VPN connection with GNOME based `/usr/bin/nm-connection-editor`
+* editing the VPN connection with GNOME based `/usr/bin/nm-connection-editor`
 * backporting the [Plasma-nm patch](https://bugsfiles.kde.org/attachment.cgi?id=105927).
 
 ## Orphaned pppd process
