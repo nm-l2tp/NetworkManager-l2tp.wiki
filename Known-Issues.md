@@ -98,7 +98,7 @@ If you must VPN to a network using `.local` with _unicast_ DNS, one workaround i
 
 ### NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS
 NetworkManager 1.6 introduced support for the systemd-resolved local DNS forwarder backend.
-Some Linux distributions have switched from DNSMasq to Systemd-resolved for DNS. Unfortunately with NetworkManager ≤ 1.6.2 because the _ppp_ interfaces isn't _"managed"_ by NetworkManager the VPN server's DNS configuration was being ignored as described in [GNOME bug# 779087](https://bugzilla.gnome.org/show_bug.cgi?id=779087).
+Some Linux distributions have switched from DNSMasq to Systemd-resolved for DNS. Unfortunately with NetworkManager ≤ 1.6.2 because the _ppp_ interfaces isn't _"managed"_ by NetworkManager the VPN server's DNS configuration is being ignored as described in [GNOME bug# 779087](https://bugzilla.gnome.org/show_bug.cgi?id=779087).
 
 A workaround is to rollback to using DNSMasq:
 
