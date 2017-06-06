@@ -82,7 +82,7 @@ Ubuntu 16.04 and 16.10 have updated xl2tpd 1.3.6 packages that contains the fix 
 
 ## EAP: peer reports authentication failure
 
-If you see `EAP: peer reports authentication failure` in the `journalctl` output, a system log file or `sudo /usr/libexec/nm-l2tp-service --debug` output, then in the VPN connection's PPP Settings dialog box, untick _EAP_ in the authentication methods list. In some situations, the _Use Point-to-Point encryption (MPPE)_ checkbox may need to be ticked also.
+If you see `EAP: peer reports authentication failure` in the `journalctl` output (or elsewhere), then in the VPN connection's PPP Settings dialog box, untick _EAP_ in the authentication methods list. In some situations, the _Use Point-to-Point encryption (MPPE)_ checkbox may also need to be ticked.
 
 ## DNS resolution issues
 ### .local hostname resolution
