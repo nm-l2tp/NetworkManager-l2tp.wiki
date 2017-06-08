@@ -96,7 +96,7 @@ hosts:    files mdns4_minimal [NOTFOUND=return] dns
 ```
 With the above `nsswitch.conf` hosts configuration, `.local` hostname resolution will return NOTFOUND if the hostname can not be found in mDNS.
 
-If you must VPN to a network using `.local` with _unicast_ DNS, one workaround is to to move `dns` before `mdns4_minimal` in the `hosts:` line.
+If you must VPN to a network using `.local` with _unicast_ DNS and not too concerned about potential Zeroconf performance issues, one workaround is to to move `dns` before `mdns4_minimal` in the `hosts:` line.
 
 ### NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS
 NetworkManager 1.6 introduced support for the systemd-resolved local DNS forwarder backend.
