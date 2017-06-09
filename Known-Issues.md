@@ -2,7 +2,7 @@
   + [Compatibility with VPN servers using legacy IPsec ciphers](#compatibility-with-vpn-servers-using-legacy-ipsec-ikev1-ciphers)
   + [Querying VPN server for supported IPsec IKEv1 ciphers](#querying-vpn-server-for-supported-ipsec-ikev1-ciphers)
   + [Overriding and not just supplementing the default ciphers](#overriding-and-not-just-supplementing-the-default-ciphers)
-  + [KDE Plasma-nm l2tp frontend and IPsec IKEv1 ciphers](#kde-plasma-nm-l2tp-frontend-and-ipsec-ikev1-ciphers)
+  + [KDE Plasma-nm l2tp frontend and IPsec IKEv1 ciphers](#kde-plasma--511-and-legacy-ipsec-ikev1-ciphers)
 * [Orphaned pppd process](#orphaned-pppd-process)
 * [EAP: peer reports authentication failure](#eap-peer-reports-authentication-failure)
 * DNS resolution issues
@@ -70,12 +70,12 @@ In some cases you may need to put an exclamation mark (`!`) at the end of the ph
 * **Phase1 Algorithms:** aes128-sha1-modp1024,3des-sha1-modp1024!
 * **Phase2 Algorithms:** aes128-sha1,3des-md5
 
-### KDE Plasma-nm l2tp frontend and IPsec IKEv1 ciphers
-[KDE Plasma-nm](https://github.com/KDE/plasma-nm/tree/master/vpn/l2tp) front end for NetworkManager-l2tp currently doesn't have text boxes for user defined IPsec phase 1 and 2 algorithms, [KDE bug# 380859](https://bugs.kde.org/show_bug.cgi?id=380859), but a patch has been accepted.
+### KDE Plasma < 5.11 and legacy IPsec IKEv1 ciphers
+[KDE Plasma-nm](https://cgit.kde.org/plasma-nm.git/) front end for NetworkManager-l2tp won't have the text boxes for user defined IPsec phase 1 and 2 algorithms until Plasma 5.11 is released, [KDE bug# 380859](https://bugs.kde.org/show_bug.cgi?id=380859).
 
 Current KDE workarounds for IPsec phase 1 and 2 algorithms support include:
-* editing the VPN connection with GNOME based `/usr/bin/nm-connection-editor`
-* backporting the [Plasma-nm patch](https://bugsfiles.kde.org/attachment.cgi?id=105927).
+* edit the VPN connection with GNOME based `/usr/bin/nm-connection-editor`
+* backport the [Plasma-nm patch](https://bugsfiles.kde.org/attachment.cgi?id=105927) for NetworkManager-l2tp 1.2.6.
 
 ## Orphaned pppd process
 With xl2tpd ≤ 1.3.6 (and in particular Linux distributions' xl2tpd packages that don't have xl2tpd [commit# a193e02](https://github.com/xelerance/xl2tpd/commit/a193e02c741168a9b9072b523f2d6faf14a049da) backported which fixes a NULL-pointer deference bug), a pppd process will be left behind when tearing down a VPN connection because the parent xl2tpd process crashes before it has a chance at reaping the child pppd process.
