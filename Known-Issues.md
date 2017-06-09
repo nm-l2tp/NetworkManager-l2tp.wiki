@@ -2,7 +2,7 @@
   + [Compatibility with VPN servers using legacy IPsec ciphers](#compatibility-with-vpn-servers-using-legacy-ipsec-ikev1-ciphers)
   + [Querying VPN server for supported IPsec IKEv1 ciphers](#querying-vpn-server-for-supported-ipsec-ikev1-ciphers)
   + [Overriding and not just supplementing the default ciphers](#overriding-and-not-just-supplementing-the-default-ciphers)
-  + [KDE Plasma-nm l2tp frontend and IPsec IKEv1 ciphers](#kde-plasma--511-and-legacy-ipsec-ikev1-ciphers)
+  + [KDE Plasma < 5.11 and legacy IPsec IKEv1 ciphers](#kde-plasma--511-and-legacy-ipsec-ikev1-ciphers)
 * [Orphaned pppd process](#orphaned-pppd-process)
 * [EAP: peer reports authentication failure](#eap-peer-reports-authentication-failure)
 * DNS resolution issues
