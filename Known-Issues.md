@@ -75,7 +75,7 @@ In some cases you may need to put an exclamation mark (`!`) at the end of the ph
 
 Current KDE workarounds for IPsec phase 1 and 2 algorithms support include:
 * edit the VPN connection with GNOME based `/usr/bin/nm-connection-editor`
-* backport the [Plasma-nm patch](https://cgit.kde.org/plasma-nm.git/patch/?id=1adb364664753f342c7b221687ca68ce4a5ec79e) for UI NetworkManager-l2tp 1.2.6 support.
+* backport the [Plasma-nm patch](https://cgit.kde.org/plasma-nm.git/patch/?id=1adb364664753f342c7b221687ca68ce4a5ec79e) for NetworkManager-l2tp 1.2.6 UI support.
 
 ## Orphaned pppd process
 With xl2tpd ≤ 1.3.6 (and in particular Linux distributions' xl2tpd packages that don't have xl2tpd [commit# a193e02](https://github.com/xelerance/xl2tpd/commit/a193e02c741168a9b9072b523f2d6faf14a049da) backported which fixes a NULL-pointer deference bug), a pppd process will be left behind when tearing down a VPN connection because the parent xl2tpd process crashes before it has a chance at reaping the child pppd process.
