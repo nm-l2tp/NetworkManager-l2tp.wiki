@@ -102,7 +102,7 @@ Could not load editor VPN plugin for 'org.freedesktop.NetworkManager.l2tp'
 
 NetworkManager-l2tp starts its own instance of an xl2tpd process and if the system xl2tpd service is running, its own xl2tpd instance won't be able to use UDP port 1701, so will use an ephemeral port (i.e. random high port).
 
-Although the use of an ephemeral port is described in _"Securing L2TP using IPsec"_ [RFC3193](https://www.ietf.org/rfc/rfc3193.txt), there are some L2TP/IPsec servers and/or firewalls that will have issues with the use of an ephemeral port.
+Although the use of an ephemeral port is described in _"Securing L2TP using IPsec"_ [RFC3193](https://www.ietf.org/rfc/rfc3193.txt) written by Microsoft and Cisco, there are some L2TP/IPsec servers and/or firewalls that will have issues with the use of an ephemeral port.
 
 Stopping the system xl2tpd service should free UDP port 1701 and on systemd based Linux distributions, the xl2tpd service can be stopped with the following:
 ```
