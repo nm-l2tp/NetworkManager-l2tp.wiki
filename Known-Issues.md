@@ -4,6 +4,7 @@
   + [Overriding and not just supplementing the default ciphers](#overriding-and-not-just-supplementing-the-default-ciphers)
   + [KDE Plasma < 5.11 and legacy IPsec IKEv1 ciphers](#kde-plasma--511-and-legacy-ipsec-ikev1-ciphers)
 * [_"Layer 2 Tunneling Protocol (L2TP)"_ not showing up](#layer-2-tunneling-protocol-l2tp-not-showing-up)
+* [Unable to create or edit a L2TP VPN connection](#unable-to-create-or-edit-a-l2tp-vpn-connection)
 * [Orphaned pppd process](#orphaned-pppd-process)
 * [EAP: peer reports authentication failure](#eap-peer-reports-authentication-failure)
 * DNS resolution issues
@@ -83,6 +84,17 @@ After installing NetworkManager-l2tp from either the source code or a prebuilt-b
 * `sudo service NetworkManager restart` or `sudo service network-manager restart`
 * logout/login
 * reboot
+
+## Unable to create or edit a L2TP VPN connection
+
+Unless you are using KDE (Plasma-nm) or the command-line (`/usr/bin/nmcli`), you will be using a GNOME based NetworkManager connection editor to create or edit VPN connections.
+
+If you are wanting to use pre-build binary packages, be sure to install the `NetworkManager-l2tp-gnome` or `network-manager-l2tp-gnome` package which is required for use with a GNOME based NetworkManager connection editor, otherwise you may see a variation of the following error :
+
+```
+Could not load editor VPN plugin for 'org.freedesktop.NetworkManager.l2tp' (missing plugin file
+"/usr/lib64/NetworkManager/libnm-vpn-plugin-l2tp-editor.so").
+```
 
 ## Orphaned pppd process
 With xl2tpd ≤ 1.3.6 (and in particular Linux distributions' xl2tpd packages that don't have xl2tpd [commit# a193e02](https://github.com/xelerance/xl2tpd/commit/a193e02c741168a9b9072b523f2d6faf14a049da) backported which fixes a NULL-pointer deference bug), a pppd process will be left behind when tearing down a VPN connection because the parent xl2tpd process crashes before it has a chance at reaping the child pppd process.
