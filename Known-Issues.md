@@ -3,6 +3,7 @@
   + [Querying VPN server for supported IPsec IKEv1 ciphers](#querying-vpn-server-for-supported-ipsec-ikev1-ciphers)
   + [Overriding and not just supplementing the default ciphers](#overriding-and-not-just-supplementing-the-default-ciphers)
   + [KDE Plasma < 5.11 and legacy IPsec IKEv1 ciphers](#kde-plasma--511-and-legacy-ipsec-ikev1-ciphers)
+* [_"Layer 2 Tunneling Protocol (L2TP)"_ not showing up](#layer-2-tunneling-protocol-l2tp-not-showing-up)
 * [Orphaned pppd process](#orphaned-pppd-process)
 * [EAP: peer reports authentication failure](#eap-peer-reports-authentication-failure)
 * DNS resolution issues
@@ -76,6 +77,12 @@ In some cases you may need to put an exclamation mark (`!`) at the end of the ph
 Current KDE workarounds for IPsec phase 1 and 2 algorithms support include:
 * edit the VPN connection with GNOME based `/usr/bin/nm-connection-editor`
 * backport the [Plasma-nm patch](https://cgit.kde.org/plasma-nm.git/patch/?id=1adb364664753f342c7b221687ca68ce4a5ec79e) for NetworkManager-l2tp 1.2.6 UI support.
+
+## _"Layer 2 Tunneling Protocol (L2TP)"_ not showing up
+After installing NetworkManager-l2tp from either the source code or a prebuilt-binary package and "Layer 2 Tunneling Protocol (L2TP)" does not show up when trying to add a VPN connection, try one of the following:
+* `sudo service NetworkManager restart` or `sudo service network-manager restart`
+* logout/login
+* reboot
 
 ## Orphaned pppd process
 With xl2tpd ≤ 1.3.6 (and in particular Linux distributions' xl2tpd packages that don't have xl2tpd [commit# a193e02](https://github.com/xelerance/xl2tpd/commit/a193e02c741168a9b9072b523f2d6faf14a049da) backported which fixes a NULL-pointer deference bug), a pppd process will be left behind when tearing down a VPN connection because the parent xl2tpd process crashes before it has a chance at reaping the child pppd process.
