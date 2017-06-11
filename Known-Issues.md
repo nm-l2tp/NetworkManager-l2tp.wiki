@@ -81,7 +81,8 @@ Current KDE workarounds for IPsec phase 1 and 2 algorithms support include:
 
 ## _"Layer 2 Tunneling Protocol (L2TP)"_ not showing up
 After installing NetworkManager-l2tp from either the source code or a prebuilt-binary package and "Layer 2 Tunneling Protocol (L2TP)" does not show up when trying to add a VPN connection, try one of the following:
-* `sudo service NetworkManager restart` or `sudo service network-manager restart`
+* `sudo systemctl restart NetworkManager`
+* `sudo service network-manager restart`
 * logout/login
 * reboot
 
