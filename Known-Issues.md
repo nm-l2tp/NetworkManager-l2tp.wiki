@@ -92,8 +92,8 @@ Unless you are using KDE (Plasma-nm) or the command-line (`/usr/bin/nmcli`), you
 If you are wanting to use pre-build binary packages, be sure to install the `NetworkManager-l2tp-gnome` or `network-manager-l2tp-gnome` package which is required for use with a GNOME based NetworkManager connection editor, otherwise you may see a variation of the following error :
 
 ```
-Could not load editor VPN plugin for 'org.freedesktop.NetworkManager.l2tp' (missing plugin file
-"/usr/lib64/NetworkManager/libnm-vpn-plugin-l2tp-editor.so").
+Could not load editor VPN plugin for 'org.freedesktop.NetworkManager.l2tp'
+(missing plugin file "/usr/lib64/NetworkManager/libnm-vpn-plugin-l2tp-editor.so").
 ```
 
 ## Orphaned pppd process
