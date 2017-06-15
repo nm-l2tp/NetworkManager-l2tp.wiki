@@ -3,6 +3,7 @@ The following lists some official and 3rd party repositories with a NetworkManag
 * [Fedora](#fedora)
 * [RHEL 7 and CentOS 7](#red-hat-enterprise-linux-7-and-centos-7)
 * [Ubuntu](#ubuntu)
+* [Debian](#debian)
 * [Arch Linux](#arch-linux)
 * [openSUSE and SUSE Linux Enterprise Server](#opensuse-and-suse-linux-enterprise-server)
 
@@ -41,6 +42,12 @@ by running:
     sudo add-apt-repository ppa:nm-l2tp/network-manager-l2tp
     sudo apt update
 
+Issue the following to install network-manager-l2tp and its GNOME companion package :
+
+    sudo apt install network-manager-l2tp-gnome
+
+## Debian
+#### Debian Sid
 Issue the following to install network-manager-l2tp and its GNOME companion package :
 
     sudo apt install network-manager-l2tp-gnome
