@@ -91,7 +91,7 @@ After installing NetworkManager-l2tp from either the source code or a prebuilt b
 
 Unless you are using KDE (Plasma-nm) or the command-line (`/usr/bin/nmcli`), you will be using a GNOME based NetworkManager connection editor to create or edit VPN connections.
 
-If you are wanting to use pre-build binary packages, be sure to install the `NetworkManager-l2tp-gnome` or `network-manager-l2tp-gnome` package which is required for use with any GNOME based NetworkManager connection editor, otherwise you may see a variation of the following error :
+If you using pre-build binary packages, please ensure you have installed the `NetworkManager-l2tp-gnome` or `network-manager-l2tp-gnome` package which provides the necessary files for use with a GNOME based NetworkManager connection editor, otherwise you may see a variation of the following error :
 
 ```
 Could not load editor VPN plugin for 'org.freedesktop.NetworkManager.l2tp'
