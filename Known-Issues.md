@@ -81,7 +81,7 @@ Current KDE workarounds for IPsec phase 1 and 2 algorithms support include:
 * backport the [Plasma-nm patch](https://cgit.kde.org/plasma-nm.git/patch/?id=1adb364664753f342c7b221687ca68ce4a5ec79e) for NetworkManager-l2tp 1.2.6 UI support.
 
 ## _"Layer 2 Tunneling Protocol (L2TP)"_ not showing up
-After installing NetworkManager-l2tp from either the source code or a prebuilt binary package and "Layer 2 Tunneling Protocol (L2TP)" does not show up when trying to add a VPN connection, try one of the following:
+After installing NetworkManager-l2tp from either the source code or a prebuilt binary package, if "Layer 2 Tunnelling Protocol (L2TP)" does not show up when trying to add a VPN connection, try one of the following:
 * `sudo systemctl restart NetworkManager`
 * `sudo service network-manager restart`
 * logout/login
