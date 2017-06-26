@@ -59,6 +59,7 @@ As mentioned in the [README.md](https://github.com/nm-l2tp/network-manager-l2tp#
   --with-pppd-plugin-dir=/usr/lib/pppd/2.4.7
 ```
 ***Note:*** if you are using 32bit Ubuntu, remove `--libdir=/usr/lib/x86_64-linux-gnu` from the above.
+
 ***Note:*** for other Linux distribution configure examples, see the [README.md](https://github.com/nm-l2tp/network-manager-l2tp#building) file.
 ## Building
 Issue the following :
