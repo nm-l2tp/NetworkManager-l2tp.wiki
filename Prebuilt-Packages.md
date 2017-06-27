@@ -10,7 +10,7 @@ The following lists some official and 3rd party repositories with a NetworkManag
 ## Fedora
 Issue the following to install NetworkManager-l2tp and its GNOME companion package :
 
-    sudo dnf install NetworkManager-l2tp-gnome
+    sudo dnf install NetworkManager-l2tp NetworkManager-l2tp-gnome
 
 ## Red Hat Enterprise Linux 7 and CentOS 7
 
@@ -25,13 +25,13 @@ or on Red Hat Enterprise Linux 7 by running the following :
 
 Issue the following to install NetworkManager-l2tp and its GNOME companion package :
 
-    sudo yum install NetworkManager-l2tp-gnome
+    sudo yum install NetworkManager-l2tp NetworkManager-l2tp-gnome
 
 ## Ubuntu
 #### Ubuntu 17.10 and later
 Issue the following to install network-manager-l2tp and its GNOME companion package :
 
-    sudo apt install network-manager-l2tp-gnome
+    sudo apt install network-manager-l2tp network-manager-l2tp-gnome
 
 #### Ubuntu 16.04, 16.10 and 17.04
 Add the PPA from :
@@ -44,13 +44,13 @@ by running:
 
 Issue the following to install network-manager-l2tp and its GNOME companion package :
 
-    sudo apt install network-manager-l2tp-gnome
+    sudo apt install network-manager-l2tp network-manager-l2tp-gnome
 
 ## Debian
 #### Debian Sid
 Issue the following to install network-manager-l2tp and its GNOME companion package :
 
-    sudo apt install network-manager-l2tp-gnome
+    sudo apt install network-manager-l2tp network-manager-l2tp-gnome
 
 ## Arch Linux
 
