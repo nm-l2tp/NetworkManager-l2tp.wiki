@@ -42,7 +42,7 @@ We'll use Git to obtain the latest copy of the source code and then `cd` into th
 git clone https://github.com/nm-l2tp/network-manager-l2tp.git
 cd network-manager-l2tp
 ```
-***Note:*** if you are using a NetworkManager 0.9 or 1.0 based Linux distribution, switch to the `nm-1-0` branch with the following:
+***Note:*** if you are using a NetworkManager 0.9.8 or 1.0 based Linux distribution, switch to the `nm-1-0` branch with the following:
 ```
 git checkout nm-1-0 
 ```
