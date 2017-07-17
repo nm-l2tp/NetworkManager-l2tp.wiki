@@ -5,7 +5,7 @@
   + [KDE Plasma < 5.11 and legacy IPsec IKEv1 ciphers](#kde-plasma--511-and-legacy-ipsec-ikev1-ciphers)
 * [_"Layer 2 Tunneling Protocol (L2TP)"_ not showing up](#layer-2-tunneling-protocol-l2tp-not-showing-up)
 * [Unable to create or edit a L2TP VPN connection](#unable-to-create-or-edit-a-l2tp-vpn-connection)
-* [May need to stop system xl2tpd service](#may-need-to-stop-system-xl2tpd-service)
+* [Issue with not stopping system xl2tpd service](#issue-with-not-stopping-system-xl2tpd-service)
 * [Orphaned pppd process](#orphaned-pppd-process)
 * [EAP: peer reports authentication failure](#eap-peer-reports-authentication-failure)
 * DNS resolution issues
@@ -98,7 +98,7 @@ Could not load editor VPN plugin for 'org.freedesktop.NetworkManager.l2tp'
 (missing plugin file "/usr/lib64/NetworkManager/libnm-vpn-plugin-l2tp-editor.so").
 ```
 
-## May need to stop system xl2tpd service
+## Issue with not stopping system xl2tpd service
 
 NetworkManager-l2tp starts its own instance of an xl2tpd process and if the system xl2tpd service is running, its own xl2tpd instance won't be able to use UDP port 1701, so will use an ephemeral port (i.e. random high port).
 
