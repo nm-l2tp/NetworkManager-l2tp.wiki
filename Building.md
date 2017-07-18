@@ -58,9 +58,9 @@ As mentioned in the [README.md](https://github.com/nm-l2tp/network-manager-l2tp#
   --localstatedir=/var \
   --with-pppd-plugin-dir=/usr/lib/pppd/2.4.7
 ```
-***Note:*** if you are using 32bit Ubuntu, remove `--libdir=/usr/lib/x86_64-linux-gnu` from the above.
+***Note:*** if you are using 32bit Ubuntu or Ubuntu 14.04 (and earlier), remove `--libdir=/usr/lib/x86_64-linux-gnu` from the above.
 
-***Note:*** for other Linux distribution configure examples, see the [README.md](https://github.com/nm-l2tp/network-manager-l2tp#building) file.
+***Note:*** for some other Linux distribution configure examples, see the [README.md](https://github.com/nm-l2tp/network-manager-l2tp#building) file.
 ## Building
 Issue the following :
 ```
