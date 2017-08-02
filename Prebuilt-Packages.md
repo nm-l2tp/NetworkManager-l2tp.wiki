@@ -12,6 +12,11 @@ Issue the following to install NetworkManager-l2tp and its GNOME companion packa
 
     sudo dnf install NetworkManager-l2tp NetworkManager-l2tp-gnome
 
+If you wish to switch from libreswan to strongswan for the IPsec support with this VPN plugin, first uninstall libreswan then install strongswan:
+
+    sudo rpm -e libreswan
+    sudo dnf install strongswan
+
 ## Red Hat Enterprise Linux 7 and CentOS 7
 
 Install the [EPEL](https://fedoraproject.org/wiki/EPEL) repository which on CentOS can be done by running the following:
@@ -33,7 +38,11 @@ Issue the following to install network-manager-l2tp and its GNOME companion pack
 
     sudo apt install network-manager-l2tp network-manager-l2tp-gnome
 
-#### Ubuntu 14.04, 16.04, 16.10 and 17.04
+If you wish to switch from strongswan to libreswan for the IPsec support, issue:
+
+    sudo apt install libreswan
+
+#### Ubuntu 14.04, 16.04 and 17.04
 Add the PPA from :
 * https://launchpad.net/~nm-l2tp/+archive/ubuntu/network-manager-l2tp
 
@@ -46,11 +55,19 @@ Issue the following to install network-manager-l2tp and its GNOME companion pack
 
     sudo apt install network-manager-l2tp network-manager-l2tp-gnome
 
+If you wish to switch from strongswan to libreswan for the IPsec support, issue:
+
+    sudo apt install libreswan
+
 ## Debian
 #### Debian Sid
 Issue the following to install network-manager-l2tp and its GNOME companion package :
 
     sudo apt install network-manager-l2tp network-manager-l2tp-gnome
+
+If you wish to switch from strongswan to libreswan for the IPsec support, issue:
+
+    sudo apt install libreswan
 
 ## Arch Linux
 
