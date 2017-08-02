@@ -38,7 +38,7 @@ Issue the following to install network-manager-l2tp and its GNOME companion pack
 
     sudo apt install network-manager-l2tp network-manager-l2tp-gnome
 
-With Ubuntu 16.04 and later, if you wish to switch from strongswan to libreswan for the IPsec support, issue:
+If you wish to switch from strongswan to libreswan for the IPsec support, issue:
 
     sudo apt install libreswan
 
@@ -55,7 +55,7 @@ Issue the following to install network-manager-l2tp and its GNOME companion pack
 
     sudo apt install network-manager-l2tp network-manager-l2tp-gnome
 
-If you wish to switch from strongswan to libreswan for the IPsec support, issue:
+With Ubuntu 16.04 and later, if you wish to switch from strongswan to libreswan for the IPsec support, issue:
 
     sudo apt install libreswan
 
