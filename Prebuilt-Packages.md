@@ -80,4 +80,4 @@ Instructions for installing NetworkManager-l2tp-gnome package can be found on th
 
 * https://software.opensuse.org/download.html?project=home%3Adkosovic&package=NetworkManager-l2tp-gnome
 
-**Note:** NetworkManager-l2tp 1.0.6 is the latest version for NetworkManager 0.9.8 or 1.0 based Linux distributions.
+**Note:** NetworkManager-l2tp 1.0.8 is the latest version for NetworkManager 0.9.8 or 1.0 based Linux distributions.
