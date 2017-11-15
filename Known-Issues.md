@@ -51,7 +51,7 @@ Install the `ike-scan` package which most Linux distributions provide and then r
 # Encryption algorithms: 3des=5, aes128=7/128, aes192=7/192, aes256=7/256
 ENCLIST="5 7/128 7/192 7/256"
 # Hash algorithms: md5=1, sha1=2, sha256=5, sha384=6, sha512=7
-HASHLIST="1 2 5 6"
+HASHLIST="1 2 5 6 7"
 # Authentication methods: Pre-Shared Key=1
 AUTHLIST="1"
 # Diffie-Hellman groups: 1, 2, 5, 14, 15, 19, 20, 21
