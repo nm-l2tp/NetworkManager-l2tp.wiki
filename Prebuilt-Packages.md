@@ -32,7 +32,7 @@ Issue the following to install NetworkManager-l2tp and its GNOME companion packa
 
     sudo yum install NetworkManager-l2tp NetworkManager-l2tp-gnome
 
-## Ubuntu
+## Ubuntu and Mint
 #### Ubuntu 17.10 and later
 Issue the following to install network-manager-l2tp and its GNOME companion package :
 
