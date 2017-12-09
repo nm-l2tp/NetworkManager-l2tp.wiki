@@ -42,7 +42,7 @@ If you wish to switch from strongswan to libreswan for the IPsec support, issue:
 
     sudo apt install libreswan
 
-#### Ubuntu 14.04, 16.04 and 17.04
+#### Ubuntu 14.04, 16.04 and 17.04, Mint 17.x and 18.x
 Add the PPA from :
 * https://launchpad.net/~nm-l2tp/+archive/ubuntu/network-manager-l2tp
 
