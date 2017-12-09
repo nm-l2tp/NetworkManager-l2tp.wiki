@@ -76,16 +76,10 @@ networkmanager-l2tp package can be found in [Arch User Repository (AUR)](https:/
 
 ## openSUSE and SUSE Linux Enterprise Server
 
-#### openSUSE Tumbleweed
+#### openSUSE Tumbleweed and openSUSE Leap 14.3 and later
 
 Issue the following to install NetworkManager-l2tp and its GNOME companion package :
 
     sudo zypper install NetworkManager-l2tp NetworkManager-l2tp-gnome
-
-#### openSUSE Leap 14.3 and 14.3, openSUSE 13.2 and SLE 12
-
-Instructions for installing NetworkManager-l2tp-gnome package can be found on the following page :
-
-* https://software.opensuse.org/download.html?project=home%3Adkosovic&package=NetworkManager-l2tp-gnome
 
 **Note:** NetworkManager-l2tp 1.0.8 is the latest version for NetworkManager 0.9.8 or 1.0 based Linux distributions.
