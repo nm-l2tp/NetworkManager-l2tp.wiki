@@ -55,7 +55,7 @@ HASHLIST="1 2 5 6 7"
 # Diffie-Hellman groups: 1, 2, 5, 14, 15, 19, 20, 21
 GROUPLIST="1 2 5 14 15 19 20 21"
 # Authentication method: Preshared Key=1
-AUTH="1"
+AUTH=1
 
 for ENC in $ENCLIST; do
    for HASH in $HASHLIST; do
