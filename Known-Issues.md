@@ -32,7 +32,7 @@ Diffie Hellman Groups :
 * MODP768
 * MODP1024
 
-Legacy algorithms that are considered broken are regularly removed from the default set of allowed algorithms with newer releases of strongSwan and Libreswan. As of Libreswan 3.2.20 and strongSwan 5.4.0, the above algorithms
+Legacy algorithms that are considered broken are regularly removed from the default set of allowed algorithms with newer releases of strongSwan and Libreswan. As of Libreswan 3.20 and strongSwan 5.4.0, the above algorithms
 have been or in some cases already been dropped from the default set of allowed algorithms.
 
 ### Compatibility with VPN servers using legacy IPsec IKEv1 ciphers
@@ -92,11 +92,12 @@ For strongSwan, but not Libreswan, in some cases you may need to put an exclamat
 * **Phase2 Algorithms:** aes128-sha1,3des-md5
 
 ### KDE Plasma < 5.11 and legacy IPsec IKEv1 ciphers
-[KDE Plasma-nm](https://cgit.kde.org/plasma-nm.git/) (< version 5.11) front end for NetworkManager-l2tp doesn't have the text boxes for user defined IPsec phase 1 and 2 algorithms, [KDE bug# 380859](https://bugs.kde.org/show_bug.cgi?id=380859). But support has been added with [commit# 1adb364](https://cgit.kde.org/plasma-nm.git/commit/?id=1adb364664753f342c7b221687ca68ce4a5ec79e) and will be available with Plasma 5.11.
+[KDE Plasma-nm](https://cgit.kde.org/plasma-nm.git/) (< version 5.11) front end for NetworkManager-l2tp doesn't have the text boxes for user defined IPsec phase 1 and 2 algorithms, [KDE bug# 380859](https://bugs.kde.org/show_bug.cgi?id=380859). With Plasma 5.11 support has been added with [commit# 1adb364](https://cgit.kde.org/plasma-nm.git/commit/?id=1adb364664753f342c7b221687ca68ce4a5ec79e).
 
-Current KDE workarounds for IPsec phase 1 and 2 algorithms support include:
+Current KDE Plasma < 5.11 workarounds for IPsec phase 1 and 2 algorithms support include:
 * edit the VPN connection with GNOME based `/usr/bin/nm-connection-editor`
 * backport the [Plasma-nm patch](https://cgit.kde.org/plasma-nm.git/patch/?id=1adb364664753f342c7b221687ca68ce4a5ec79e) for NetworkManager-l2tp 1.2.6 UI support.
+* Use newer KDE backported packages for your linux distribution if available.
 
 ## _"Layer 2 Tunneling Protocol (L2TP)"_ not showing up
 After installing NetworkManager-l2tp from either the source code or a prebuilt binary package, if "Layer 2 Tunnelling Protocol (L2TP)" does not show up when trying to add a VPN connection, try one of the following:
