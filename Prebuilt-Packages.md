@@ -5,7 +5,7 @@ The following lists some official and 3rd party repositories with a NetworkManag
 * [Ubuntu](#ubuntu)
 * [Debian](#debian)
 * [Arch Linux](#arch-linux)
-* [openSUSE and SUSE Linux Enterprise Server](#opensuse-and-suse-linux-enterprise-server)
+* [openSUSE](#opensuse)
 
 ## Fedora
 Issue the following to install NetworkManager-l2tp and its GNOME companion package :
@@ -74,7 +74,7 @@ If you wish to switch from strongswan to libreswan for the IPsec support, issue:
 networkmanager-l2tp package can be found in [Arch User Repository (AUR)](https://wiki.archlinux.org/index.php/Arch_User_Repository) :
 * https://aur.archlinux.org/packages/networkmanager-l2tp
 
-## openSUSE and SUSE Linux Enterprise Server
+## openSUSE
 
 #### openSUSE Tumbleweed and openSUSE Leap 14.3 and later
 
