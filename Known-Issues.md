@@ -1,7 +1,7 @@
 * IPsec IKEv1 algorithms
   + [Weak Legacy Algorithms](#weak-legacy-algorithms)
   + [Compatibility with VPN servers using weak legacy IPsec algorithms](#compatibility-with-vpn-servers-using-weak-legacy-ipsec-ikev1-algorithms)
-  + [Querying VPN server for its supported IPsec IKEv1 algorithms](#querying-vpn-server-for-its-supported-ipsec-ikev1-algorithms)
+  + [Querying VPN server for its IPsec IKEv1 algorithm proposals](#querying-vpn-server-for-its-ikev1-algorithm-proposals)
   + [Overriding and not just supplementing the default ciphers](#overriding-and-not-just-supplementing-the-default-ciphers)
   + [KDE Plasma < 5.11 and legacy IPsec IKEv1 ciphers](#kde-plasma--511-and-legacy-ipsec-ikev1-ciphers)
 * [_"Layer 2 Tunneling Protocol (L2TP)"_ not showing up](#layer-2-tunneling-protocol-l2tp-not-showing-up)
@@ -35,7 +35,7 @@ As mentioned in the [README.md](/nm-l2tp/network-manager-l2tp#issue-with-vpn-ser
 
 Legacy algorithms that are considered weak or broken are regularly removed from the default set of allowed algorithms with newer releases of strongSwan and Libreswan. As of strongSwan 5.4.0 and Libreswan 3.20, the above algorithms (apart from SHA1 and MODP1536 for Libreswan which still includes them for backwards compatibility) have been or in some cases already been removed from the default set of allowed algorithms.
 
-If you are not sure, or want to confirm which IPsec IKEv1 phase 1 algorithms your VPN server server supports, see the section on how to [query the VPN server](#querying-vpn-server-for-its-supported-ipsec-ikev1-algorithms).
+If you are not sure, or want to confirm which IPsec IKEv1 phase 1 algorithms your VPN server server proposes, see the section on how to [query the VPN server](#querying-vpn-server-for-its-ikev1-algorithm-proposals).
 
 If the VPN server is only proposing weak or broken algorithms, it is recommended that it be reconfigured to propose stronger algorithms, e.g. AES, SHA2 and MODP2048.
 
@@ -45,7 +45,7 @@ NetworkManager-l2tp as of version 1.2.6 uses the Libreswan or strongSwan default
 
 Please see _Example workaround for 3DES, SHA1 and MODP1024 broken algorithms_ section in the source code's [README.md](/nm-l2tp/network-manager-l2tp#example-workaround-for-3des-sha1-and-modp1024-broken-algorithms) file for an example workaround for the 3DES, SHA1 and MODP1024 broken algorithms that many L2TP/IPsec VPN servers are still proposing.
 
-### Querying VPN server for its supported IPsec IKEv1 algorithms
+### Querying VPN server for its IKEv1 algorithm proposals
 Install the `ike-scan` package which most Linux distributions provide and then run the following script (with further details on how below the script) : 
 
 ```sh
