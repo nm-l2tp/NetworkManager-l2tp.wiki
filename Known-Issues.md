@@ -98,7 +98,6 @@ For strongSwan, but not Libreswan, in some cases you may need to put an exclamat
 [KDE Plasma-nm](https://cgit.kde.org/plasma-nm.git/) (< version 5.11) front end for NetworkManager-l2tp doesn't have the text boxes for user defined IPsec phase 1 and 2 algorithms, [KDE bug# 380859](https://bugs.kde.org/show_bug.cgi?id=380859). With Plasma 5.11 support has been added with [commit# 1adb364](https://cgit.kde.org/plasma-nm.git/commit/?id=1adb364664753f342c7b221687ca68ce4a5ec79e).
 
 Current KDE Plasma < 5.11 workarounds for IPsec phase 1 and 2 algorithms support include:
-* edit the VPN connection with GNOME based `/usr/bin/nm-connection-editor`
 * backport the [Plasma-nm patch](https://cgit.kde.org/plasma-nm.git/patch/?id=1adb364664753f342c7b221687ca68ce4a5ec79e) for NetworkManager-l2tp 1.2.6 UI support.
 * Use newer KDE backported packages for your linux distribution if available.
 
