@@ -5,6 +5,7 @@
   + [Overriding and not just supplementing the default ciphers](#overriding-and-not-just-supplementing-the-default-ciphers)
   + [KDE Plasma < 5.11 and legacy IPsec IKEv1 ciphers](#kde-plasma--511-and-legacy-ipsec-ikev1-ciphers)
 * [_"Layer 2 Tunneling Protocol (L2TP)"_ not showing up](#layer-2-tunneling-protocol-l2tp-not-showing-up)
+* [Unable to save password](https://github.com/nm-l2tp/network-manager-l2tp/wiki/Known-Issues#unable-to-save-password)
 * [Unable to create or edit a L2TP VPN connection](#unable-to-create-or-edit-a-l2tp-vpn-connection)
 * [Issue with not stopping system xl2tpd service](#issue-with-not-stopping-system-xl2tpd-service)
 * [Orphaned pppd process](#orphaned-pppd-process)
