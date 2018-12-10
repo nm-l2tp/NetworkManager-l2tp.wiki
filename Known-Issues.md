@@ -71,7 +71,7 @@ for ENC in $ENCLIST; do
 done
 ```
 
-Let's assume the above script has been copied and pasted to a file called `ike-scan.sh`, to run the script, issue something like the following on the command-line. Note: `ike-scan` needs UDP port 500 to be free, this can be achieved by stopping any running IPsec service (e.g. `sudo ipsec stop`). Replace `123.54.76.9` in the below with your VPN server and we'll grep for `SA` (i.e. IPSec Security Association) which is the main thing we are interested in.
+Let's assume the above script has been copied and pasted to a file called `ike-scan.sh`. To run the script, issue something like the following on the command-line. Note: `ike-scan` needs UDP port 500 to be free, this can be achieved by stopping any running IPsec service (e.g. `sudo ipsec stop`). Replace `123.54.76.9` in the below with your VPN server and we'll grep for `SA` (i.e. IPSec Security Association) which is the main thing we are interested in.
 
 ```sh
 sudo ipsec stop
@@ -167,7 +167,7 @@ hosts:    files mdns4_minimal [NOTFOUND=return] dns
 ```
 With the above `nsswitch.conf` hosts configuration, `.local` hostname resolution will return NOTFOUND if the hostname can not be found in mDNS.
 
-If you must VPN to a network using `.local` with _unicast_ DNS and not too concerned about potential Zeroconf performance issues, one workaround is to to move `dns` before `mdns4_minimal` in the `hosts:` line.
+If you must VPN to a network using `.local` with _unicast_ DNS and not too concerned about potential Zeroconf performance issues, one workaround is to move `dns` before `mdns4_minimal` in the `hosts:` line.
 
 ### NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS
 NetworkManager 1.6 introduced support for the systemd-resolved local DNS forwarder backend.
