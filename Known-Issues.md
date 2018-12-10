@@ -76,7 +76,7 @@ Let's assume the above script has been copied and pasted to a file called `ike-s
 ```sh
 sudo ipsec stop
 chmod a+rx ./ike-scan.sh
-sudo ./ike-scan.sh 123.54.76.9 | grep SA
+sudo ./ike-scan.sh 123.54.76.9 | grep SA=
 ```
 
 It may take a few minutes for the script to run to completion and the output shall look something like:
