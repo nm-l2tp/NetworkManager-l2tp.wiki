@@ -29,6 +29,8 @@ libdbus-glib-1-dev \
 libsecret-1-dev \
 libgtk-3-dev \
 libglib2.0-dev \
+openssl-dev \
+libnss3-dev \
 xl2tpd \
 strongswan
 ```
