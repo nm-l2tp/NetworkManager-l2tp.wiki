@@ -160,7 +160,7 @@ If you see `EAP: peer reports authentication failure` in the `journalctl` output
 ## DNS resolution issues
 ### DNS not working after disconnecting
 
-On Ubuntu 18.04 (and possibly other versions), if DNS stops resolving after VPN connection is disconnected (as a result of `/run/systemd/resolve/stub-resolv.conf` becoming readable only by root file permissions), install the **resolvconf** package :
+On Ubuntu 18.04 (and derivatives), if after the VPN connection is disconnected DNS stops resolving (due to `/run/systemd/resolve/stub-resolv.conf` becoming readable only by root), install the **resolvconf** package :
 
 ```
 sudo apt install resolvconf
