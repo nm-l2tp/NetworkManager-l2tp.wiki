@@ -5,13 +5,13 @@
   + [Overriding and not just supplementing the default ciphers](#overriding-and-not-just-supplementing-the-default-ciphers)
   + [KDE Plasma < 5.11 and legacy IPsec IKEv1 ciphers](#kde-plasma--511-and-legacy-ipsec-ikev1-ciphers)
 * [_"Layer 2 Tunneling Protocol (L2TP)"_ not showing up](#layer-2-tunneling-protocol-l2tp-not-showing-up)
-* [DNS not working after disconnecting](#dns-not-working-after-disconnecting)
 * [Unable to save password](https://github.com/nm-l2tp/network-manager-l2tp/wiki/Known-Issues#unable-to-save-password)
 * [Unable to create or edit a L2TP VPN connection](#unable-to-create-or-edit-a-l2tp-vpn-connection)
 * [Issue with not stopping system xl2tpd service](#issue-with-not-stopping-system-xl2tpd-service)
 * [Orphaned pppd process](#orphaned-pppd-process)
 * [EAP: peer reports authentication failure](#eap-peer-reports-authentication-failure)
 * DNS resolution issues
+  + [DNS not working after disconnecting](#dns-not-working-after-disconnecting)
   + [.local hostname resolution](#local-hostname-resolution)
   + [NetworkManager ≤ 1.6.2 and Systemd-resolved ignoring VPN server's DNS](#networkmanager--162-and-systemd-resolved-ignoring-vpn-servers-dns)
 * [Ubuntu AppArmor issue with strongSwan](#ubuntu-apparmor-issue-with-strongswan)
@@ -110,17 +110,6 @@ After installing NetworkManager-l2tp from either the source code or a prebuilt b
 * logout/login
 * reboot
 
-## DNS not working after disconnecting
-
-If you are using Ubuntu and DNS no longer works after 
-
-On ubuntu 18.04 if DNS stops resolving after disconnecting a VPN connection (due to `/run/systemd/resolve/stub-resolv.conf` file permissions being incorrect), install the **resolvconf **package :
-
-```
-sudo apt install resolvconf
-```
-See Ubuntu bug [LP#1778946](https://bugs.launchpad.net/ubuntu/+source/network-manager/+bug/1778946).
-
 ## Unable to save password
 
 Logout/login or reboot if the saved password isn't being rembered and you are seeing something like the following in the `journalctl` output,  :
@@ -169,6 +158,16 @@ Ubuntu 16.04 and 16.10 have updated xl2tpd 1.3.6 packages that contains the fix 
 If you see `EAP: peer reports authentication failure` in the `journalctl` output (or elsewhere), then in the VPN connection's PPP Settings dialog box, untick _EAP_ in the authentication methods list. In some situations, the _Use Point-to-Point encryption (MPPE)_ checkbox may also need to be ticked.
 
 ## DNS resolution issues
+### DNS not working after disconnecting
+
+If you are using Ubuntu and DNS no longer works after 
+
+On ubuntu 18.04 if DNS stops resolving after disconnecting a VPN connection (due to `/run/systemd/resolve/stub-resolv.conf` file permissions being incorrect), install the **resolvconf** package :
+
+```
+sudo apt install resolvconf
+```
+See Ubuntu bug [LP#1778946](https://bugs.launchpad.net/ubuntu/+source/network-manager/+bug/1778946).
 ### .local hostname resolution
 There are unfortunately many Microsoft Windows networks that still use `.local` for internal hostnames that are resolved using _unicast_ DNS even though Microsoft no longer recommends using `.local`. The use of _unicast_ DNS for resolving `.local` has fallen into disfavor as mobile devices, printers and other devices supporting Zeroconf (aka Bonjour) have become increasingly common and they use _multicast_ DNS (mDNS) for resolving hostnames ending in `.local`.
 
