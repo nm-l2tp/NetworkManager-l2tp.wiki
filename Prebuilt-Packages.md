@@ -38,6 +38,9 @@ Issue the following to install network-manager-l2tp and its GNOME companion pack
 
     sudo apt install network-manager-l2tp network-manager-l2tp-gnome
 
+To avoid Ubuntu bug [LP#1778946](https://bugs.launchpad.net/ubuntu/+source/network-manager/+bug/1778946) which breaks DNS resolution after disconnecting the VPN connection, install the resolvconf package :
+    sudo apt install resolvconf
+
 If you wish to switch from strongswan to libreswan for the IPsec support, issue:
 
     sudo apt install libreswan
