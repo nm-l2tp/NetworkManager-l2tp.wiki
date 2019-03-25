@@ -85,5 +85,3 @@ networkmanager-l2tp package can be found in [Arch User Repository (AUR)](https:/
 Issue the following to install NetworkManager-l2tp and its GNOME companion package :
 
     sudo zypper install NetworkManager-l2tp NetworkManager-l2tp-gnome
-
-**Note:** NetworkManager-l2tp 1.0.8 is the latest version for NetworkManager 0.9.8 or 1.0 based Linux distributions.
