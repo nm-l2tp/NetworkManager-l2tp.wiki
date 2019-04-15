@@ -59,14 +59,16 @@ ENCLIST="5 7/128 7/192 7/256"
 HASHLIST="1 2 5 6 7"
 # Diffie-Hellman groups: 1, 2, 5, 14, 15, 19, 20, 21
 GROUPLIST="1 2 5 14 15 19 20 21"
-# Authentication method: Preshared Key=1
-AUTH=1
+# Authentication method: Preshared Key=1, Machine certificate=3
+AUTHLIST="1 3"
 
 for ENC in $ENCLIST; do
    for HASH in $HASHLIST; do
        for GROUP in $GROUPLIST; do
-          echo ike-scan --trans=$ENC,$HASH,$AUTH,$GROUP -M "$@"
-          ike-scan --trans=$ENC,$HASH,$AUTH,$GROUP -M "$@"
+          for AUTH in $AUTHLIST; do
+             echo ike-scan --trans=$ENC,$HASH,$AUTH,$GROUP -M "$@"
+             ike-scan --trans=$ENC,$HASH,$AUTH,$GROUP -M "$@"
+          done
       done
    done
 done
