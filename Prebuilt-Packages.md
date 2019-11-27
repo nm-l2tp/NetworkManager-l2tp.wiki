@@ -1,6 +1,7 @@
 The following lists some official and 3rd party repositories with a NetworkManager-l2tp package, it also provides instructions (or links to instructions) on how to install.
 
 * [Fedora](#fedora)
+* [RHEL 8 and CentOS 8](#red-hat-enterprise-linux-8-and-centos-8)
 * [RHEL 7 and CentOS 7](#red-hat-enterprise-linux-7-and-centos-7)
 * [Ubuntu](#ubuntu)
 * [Debian](#debian)
@@ -16,6 +17,21 @@ If you wish to switch from libreswan to strongswan for the IPsec support with th
 
     sudo rpm -e libreswan
     sudo dnf install strongswan
+
+## Red Hat Enterprise Linux 8 and CentOS 8
+
+Install the [EPEL](https://fedoraproject.org/wiki/EPEL) repository which on CentOS can be done by running the following:
+
+    sudo dnf install epel-release
+
+or on Red Hat Enterprise Linux 8 by running the following :
+
+    wget https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+    sudo rpm -Uvh epel-release-latest-8*.rpm
+
+Issue the following to install NetworkManager-l2tp and its GNOME companion package :
+
+    sudo dnf install NetworkManager-l2tp NetworkManager-l2tp-gnome
 
 ## Red Hat Enterprise Linux 7 and CentOS 7
 
