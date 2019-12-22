@@ -59,7 +59,7 @@ ENCLIST="5 7/128 7/192 7/256"
 HASHLIST="1 2 5 6 7"
 # Diffie-Hellman groups: 1, 2, 5, 14, 15, 19, 20, 21
 GROUPLIST="1 2 5 14 15 19 20 21"
-# Authentication method: Preshared Key=1, Machine certificate=3
+# Authentication method: Preshared Key=1, RSA signatures=3
 AUTHLIST="1 3"
 
 for ENC in $ENCLIST; do
@@ -72,6 +72,7 @@ for ENC in $ENCLIST; do
       done
    done
 done
+
 ```
 
 Let's assume the above script has been copied and pasted to a file called `ike-scan.sh`. To run the script, issue something like the following on the command-line. Note: `ike-scan` needs UDP port 500 to be free, this can be achieved by stopping any running IPsec service (e.g. `sudo ipsec stop`). Replace `123.54.76.9` in the below with your VPN server and we'll grep for `SA` (i.e. IPSec Security Association) which is the main thing we are interested in.
