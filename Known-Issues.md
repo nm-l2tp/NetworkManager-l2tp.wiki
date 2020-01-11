@@ -1,9 +1,7 @@
 * IPsec IKEv1 algorithms
-  + [Weak Legacy Algorithms](#weak-legacy-algorithms)
   + [Compatibility with VPN servers using weak legacy IPsec algorithms](#compatibility-with-vpn-servers-using-weak-legacy-ipsec-ikev1-algorithms)
   + [Querying VPN server for its IPsec IKEv1 algorithm proposals](#querying-vpn-server-for-its-ikev1-algorithm-proposals)
   + [Overriding and not just supplementing the default ciphers](#overriding-and-not-just-supplementing-the-default-ciphers)
-  + [KDE Plasma < 5.11 and legacy IPsec IKEv1 ciphers](#kde-plasma--511-and-legacy-ipsec-ikev1-ciphers)
 * [_"Layer 2 Tunneling Protocol (L2TP)"_ not showing up](#layer-2-tunneling-protocol-l2tp-not-showing-up)
 * [Unable to save password](https://github.com/nm-l2tp/network-manager-l2tp/wiki/Known-Issues#unable-to-save-password)
 * [Unable to create or edit a L2TP VPN connection](#unable-to-create-or-edit-a-l2tp-vpn-connection)
@@ -19,33 +17,13 @@
 
 ## IPsec IKEv1 Algorithms
 
-### Weak Legacy Algorithms
-As mentioned in the [README.md](/nm-l2tp/network-manager-l2tp#issue-with-vpn-servers-only-proposing-ipsec-ikev1-weak-legacy-algorithms) file, there is a general consensus that the following legacy algorithms are now considered weak or broken in regards to security and should be phased out and replaced with stronger algorithms:
-
-##### Encryption Algorithms :
-* 3DES
-* Blowfish
-
-##### Integrity Algorithms :
-* MD5
-* SHA1
-
-##### Diffie Hellman Groups :
-* MODP768
-* MODP1024
-* MODP1536
-
-Legacy algorithms that are considered weak or broken are regularly removed from the default set of allowed algorithms with newer releases of strongSwan and Libreswan. As of strongSwan 5.4.0 and Libreswan 3.20, the above algorithms (apart from SHA1 and MODP1536 for Libreswan which still includes them for backwards compatibility) have been or in some cases already been removed from the default set of allowed algorithms.
-
-If you are not sure, or want to confirm which IPsec IKEv1 phase 1 algorithms your VPN server server proposes, see the section on how to [query the VPN server](#querying-vpn-server-for-its-ikev1-algorithm-proposals).
-
-If the VPN server is only proposing weak or broken algorithms, it is recommended that it be reconfigured to propose stronger algorithms, e.g. AES, SHA2 and MODP2048.
-
 ### Compatibility with VPN servers using weak legacy IPsec IKEv1 algorithms
 
-NetworkManager-l2tp as of version 1.2.6 uses the Libreswan or strongSwan default set of allowed algorithms for phase 1 and phase 2 proposal negotiations. This means VPN servers that are using only legacy ciphers that strongSwan or Libreswan now consider broken will result in a failed connection, unless user specified algorithms to supplement or override the default set of algorithms are used for phase 1 and 2.
+NetworkManager-l2tp versions 1.2.6 to 1.2.14 use the Libreswan or strongSwan default set of allowed algorithms for phase 1 (Main Mode) and phase 2 (Quick Mode) proposal negotiations. This means VPN servers that are using only legacy ciphers that strongSwan or Libreswan now consider broken will result in a failed connection, unless user specified algorithms to supplement or override the default set of algorithms are used for phase 1 and 2 in the IPsec config dialog box.
 
-Please see _Example workaround for 3DES, SHA1 and MODP1024 broken algorithms_ section in the source code's [README.md](/nm-l2tp/network-manager-l2tp#example-workaround-for-3des-sha1-and-modp1024-broken-algorithms) file for an example workaround for the 3DES, SHA1 and MODP1024 broken algorithms that many L2TP/IPsec VPN servers are still proposing.
+For backwards compatibility with most L2TP/IPsec VPN servers out there, NetworkManager-l2tp 1.2.16 and later no longer use the strongSwan and libreswan default set of allowed algorithms, instead algorithms that are a merge of Windows 10 and macOS/iOS/iPadOS L2TP/IPsec clients' IKEv1 proposals are used instead for the default. The weakest proposals that were not common to both Win10 and iOS were dropped, but all of the strongest ones were kept.
+
+See _IPsec IKEv1 weak legacy algorithms and backwards compatibility_ in NetworkManager-l2tp's [README.md](https://github.com/nm-l2tp/NetworkManager-l2tp/blob/master/README.md) file for more details.
 
 ### Querying VPN server for its IKEv1 algorithm proposals
 Install the `ike-scan` package which most Linux distributions provide and then run the following script (with further details on how below the script) : 
@@ -98,13 +76,6 @@ From the above example script output, it would mean the following phase 1 & 2 al
 For strongSwan, but not Libreswan, in some cases you may need to put an exclamation mark (`!`) at the end of the phase 1 or 2 settings to override and not just supplement the default ciphers. For example, some Cisco Unity VPN servers may require:
 * **Phase1 Algorithms:** aes128-sha1-modp1024,3des-sha1-modp1024!
 * **Phase2 Algorithms:** aes128-sha1,3des-md5
-
-### KDE Plasma < 5.11 and legacy IPsec IKEv1 ciphers
-[KDE Plasma-nm](https://cgit.kde.org/plasma-nm.git/) (< version 5.11) front end for NetworkManager-l2tp doesn't have the text boxes for user defined IPsec phase 1 and 2 algorithms, [KDE bug# 380859](https://bugs.kde.org/show_bug.cgi?id=380859). With Plasma 5.11 support has been added with [commit# 1adb364](https://cgit.kde.org/plasma-nm.git/commit/?id=1adb364664753f342c7b221687ca68ce4a5ec79e).
-
-Current KDE Plasma < 5.11 workarounds for IPsec phase 1 and 2 algorithms support include:
-* backport the [Plasma-nm patch](https://cgit.kde.org/plasma-nm.git/patch/?id=1adb364664753f342c7b221687ca68ce4a5ec79e) for NetworkManager-l2tp 1.2.6 UI support.
-* Use newer KDE backported packages for your linux distribution if available.
 
 ## _"Layer 2 Tunneling Protocol (L2TP)"_ not showing up
 After installing NetworkManager-l2tp from either the source code or a prebuilt binary package, if "Layer 2 Tunnelling Protocol (L2TP)" does not show up when trying to add a VPN connection, try one of the following:
