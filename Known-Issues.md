@@ -114,7 +114,7 @@ If you see the following error message, then chances are that the l2tp_ppp and l
 xl2tpd[1234]: L2TP kernel support not detected (try modprobing l2tp_ppp and pppol2tp)
 ```
 
-`modprobe pppol2tp` for newer kernels or `modprobe l2tp_ppp` for older kernels can be used as a temporary workaround .
+`modprobe l2tp_ppp` for newer kernels or `modprobe pppol2tp` for older kernels can be used as a temporary workaround instead of removing the blacklistings which is described below.
 
 For compatibility with Microsoft L2TP servers, L2TP kernel modules are required.
 
