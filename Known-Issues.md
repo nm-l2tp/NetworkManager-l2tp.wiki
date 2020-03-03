@@ -5,6 +5,7 @@
 * [_"Layer 2 Tunneling Protocol (L2TP)"_ not showing up](#layer-2-tunneling-protocol-l2tp-not-showing-up)
 * [Unable to save password](https://github.com/nm-l2tp/network-manager-l2tp/wiki/Known-Issues#unable-to-save-password)
 * [Unable to create or edit a L2TP VPN connection](#unable-to-create-or-edit-a-l2tp-vpn-connection)
+* [Issue with blacklisting of L2TP kernel modules](#issue-with-blacklisting-of-l2tp-kernel-modules)
 * [Issue with not stopping system xl2tpd service](#issue-with-not-stopping-system-xl2tpd-service)
 * [Orphaned pppd process](#orphaned-pppd-process)
 * [EAP: peer reports authentication failure](#eap-peer-reports-authentication-failure)
@@ -104,6 +105,46 @@ If you are using pre-build binary packages, please ensure you have installed the
 ```
 Could not load editor VPN plugin for 'org.freedesktop.NetworkManager.l2tp'
 (missing plugin file "/usr/lib64/NetworkManager/libnm-vpn-plugin-l2tp-editor.so").
+```
+
+## Issue with blacklisting of L2TP kernel modules
+
+If you see the following error message, then chances are that the l2tp_ppp and l2tp_netlink kernel modules are blacklisted.
+```
+xl2tpd[1234]: L2TP kernel support not detected (try modprobing l2tp_ppp and pppol2tp)
+```
+
+`modprobe pppol2tp` for newer kernels or `modprobe l2tp_ppp` for older kernels can be used as a temporary workaround .
+
+For compatibility with Microsoft L2TP servers, L2TP kernel modules are required.
+
+The following is an extract from _"Enhanced security of auto-loading kernel modules in RHEL 8 "_  web page (which requires a login to view) :
+* https://access.redhat.com/articles/3760101
+
+> To enhance Red Hat Enterprise Linux against possible future security vulnerabilities in lesser-known components which system administrators typically do not protect against, a set of kernel modules have been moved to the `kernel-modules-extra` package so they are not installed by default, and blacklisted by default so those components cannot be loaded by non-root users.
+> 
+> When a system requires use of one of these kernel modules, the system administrator must install the `kernel-modules-extra` package and explicitly remove the module blacklist.
+
+Although the above was for RHEL8, it is also applicable to Fedora >= 31, CentOS 8 and other derivatives.
+
+Note that on Fedora, RHEL and other derivatives, the  `kernel-modules-extra` package shouldn't need to be explicitly installed as the `xl2tpd` package has a package dependency on it.
+
+The `/etc/modprobe.d/l2tp_netlink-blacklist.conf` file contains:
+```sh
+# Remove the blacklist by adding a comment # at the start of the line.
+blacklist l2tp_netlink
+```
+
+The `/etc/modprobe.d/l2tp_ppp-blacklist.conf` file contains :
+```sh
+# Remove the blacklist by adding a comment # at the start of the line.
+blacklist l2tp_ppp
+```
+
+To remove the blacklist of the L2TP modules by adding a # comment to the blacklist lines can be achieved with:
+```
+sudo sed -e '/blacklist l2tp_netlink/s/^b/#b/g' -i /etc/modprobe.d/l2tp_netlink-blacklist.conf
+sudo sed -e '/blacklist l2tp_ppp/s/^b/#b/g' -i /etc/modprobe.d/l2tp_ppp-blacklist.conf
 ```
 
 ## Issue with not stopping system xl2tpd service
