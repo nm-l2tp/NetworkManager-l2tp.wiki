@@ -116,7 +116,7 @@ If you see the following error message, then chances are that the `l2tp_ppp` and
 xl2tpd[1234]: L2TP kernel support not detected (try modprobing l2tp_ppp and pppol2tp)
 ```
 
-`modprobe l2tp_ppp` (or `modprobe pppol2tp` for older kernels) can be used as a temporary workaround instead of removing the blacklistings which are described below.
+`modprobe l2tp_ppp` (or `modprobe pppol2tp` for older kernels) can be used as a temporary workaround instead of removing the blacklistings as described below.
 
 The following is an extract from _"Enhanced security of auto-loading kernel modules in RHEL 8 "_  web page :
 * https://access.redhat.com/articles/3760101
