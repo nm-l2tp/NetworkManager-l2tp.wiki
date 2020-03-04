@@ -109,14 +109,14 @@ Could not load editor VPN plugin for 'org.freedesktop.NetworkManager.l2tp'
 
 ## Issue with blacklisting of L2TP kernel modules
 
-If you see the following error message, then chances are that the l2tp_ppp and l2tp_netlink kernel modules are blacklisted.
+For compatibility with Microsoft L2TP servers and some others, L2TP kernel modules are required.
+
+If you see the following error message, then chances are that the `l2tp_ppp` and `l2tp_netlink` kernel modules are blacklisted :
 ```
 xl2tpd[1234]: L2TP kernel support not detected (try modprobing l2tp_ppp and pppol2tp)
 ```
 
-`modprobe l2tp_ppp` (or `modprobe pppol2tp` for older kernels) can be used as a temporary workaround instead of removing the blacklistings which is described below.
-
-For compatibility with Microsoft L2TP servers, L2TP kernel modules are required.
+`modprobe l2tp_ppp` (or `modprobe pppol2tp` for older kernels) can be used as a temporary workaround instead of removing the blacklistings which are described below.
 
 The following is an extract from _"Enhanced security of auto-loading kernel modules in RHEL 8 "_  web page (which requires a login to view) :
 * https://access.redhat.com/articles/3760101
