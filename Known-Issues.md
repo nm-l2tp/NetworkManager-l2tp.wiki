@@ -118,7 +118,7 @@ xl2tpd[1234]: L2TP kernel support not detected (try modprobing l2tp_ppp and pppo
 
 `modprobe l2tp_ppp` (or `modprobe pppol2tp` for older kernels) can be used as a temporary workaround instead of removing the blacklistings as described below.
 
-The following is an extract from _"Enhanced security of auto-loading kernel modules in RHEL 8 "_  web page :
+The following is an extract from _"Enhanced security of auto-loading kernel modules in RHEL 8 "_  page :
 * https://access.redhat.com/articles/3760101
 
 > To enhance Red Hat Enterprise Linux against possible future security vulnerabilities in lesser-known components which system administrators typically do not protect against, a set of kernel modules have been moved to the `kernel-modules-extra` package so they are not installed by default, and blacklisted by default so those components cannot be loaded by non-root users.
