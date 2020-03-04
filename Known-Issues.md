@@ -109,7 +109,7 @@ Could not load editor VPN plugin for 'org.freedesktop.NetworkManager.l2tp'
 
 ## Issue with blacklisting of L2TP kernel modules
 
-For compatibility with Microsoft L2TP servers and some others, L2TP kernel modules are required.
+For compatibility with Microsoft L2TP servers (and with later kernel updates, other L2TP servers), L2TP kernel modules are required.
 
 If you see the following error message, then chances are that the `l2tp_ppp` and `l2tp_netlink` kernel modules are blacklisted :
 ```
