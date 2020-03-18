@@ -18,10 +18,6 @@ git \
 intltool \
 libtool \
 network-manager-dev \
-libnm-util-dev \
-libnm-glib-dev \
-libnm-glib-vpn-dev \
-libnm-gtk-dev \
 libnm-dev \
 libnma-dev \
 ppp-dev \
@@ -34,7 +30,13 @@ libnss3-dev \
 xl2tpd \
 strongswan
 ```
-***Note:*** libnma is only available and needed on NetworkManager 1.2 and later based Linux distributions.
+***Note:*** libnma is only available and needed on NetworkManager 1.2 and later based Linux distributions. 
+
+Versions of Ubuntu earlier than 19.10 may also need the following dependencies:
+
+```
+sudo apt install libnm-util-dev libnm-glib-dev libnm-glib-vpn-dev
+```
 
 ## Obtain the source code
 
