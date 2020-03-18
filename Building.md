@@ -27,6 +27,7 @@ libgtk-3-dev \
 libglib2.0-dev \
 libssl-dev \
 libnss3-dev \
+libxml2-utils \
 xl2tpd \
 strongswan
 ```
