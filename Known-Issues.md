@@ -87,11 +87,11 @@ After installing NetworkManager-l2tp from either the source code or a prebuilt b
 
 ## Unable to save password
 
-Logout/login or reboot if the saved password isn't being rembered and you are seeing something like the following in the `journalctl` output,  :
+Logout/login or reboot if the saved password isn't being remembered and you are seeing something like the following in the `journalctl` output,  :
 
 ```
 gnome-shell[2143]: JS LOG: Invalid VPN service type (cannot find authentication binary)
-...  NetworkManager[1234]: <error> ... von-connection...: Failed to request VPN secrets #3: No agents were available for this request.
+...  NetworkManager[1234]: <error> ... vpn-connection...: Failed to request VPN secrets #3: No agents were available for this request.
 ```
 
 This bug has been fixed with newer gnome-shell versions see GNOME [bug# 773893](https://bugzilla.gnome.org/show_bug.cgi?id=773893) and Fedora gnome-shell [bug# 1389107](https://bugzilla.redhat.com/show_bug.cgi?id=1389107)
