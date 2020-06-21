@@ -22,7 +22,7 @@
 
 NetworkManager-l2tp versions 1.2.6 to 1.2.14 use the Libreswan or strongSwan default set of allowed algorithms for phase 1 (Main Mode) and phase 2 (Quick Mode) proposal negotiations. This means VPN servers that are using only legacy ciphers that strongSwan or Libreswan now consider broken will result in a failed connection, unless user specified algorithms to supplement or override the default set of algorithms are used for phase 1 and 2 in the IPsec config dialog box.
 
-For backwards compatibility with most L2TP/IPsec VPN servers out there, NetworkManager-l2tp 1.2.16 and later no longer use the strongSwan and libreswan default set of allowed algorithms, instead algorithms that are a merge of Windows 10 and macOS/iOS/iPadOS L2TP/IPsec clients' IKEv1 proposals are used instead for the default. The weakest proposals that were not common to both Win10 and iOS were dropped, but all of the strongest ones were kept.
+For backwards compatibility with most L2TP/IPsec VPN servers out there, NetworkManager-l2tp 1.2.16 and later no longer use the strongSwan and libreswan default set of allowed algorithms, instead algorithms that are a merge of Windows 10 and macOS/iOS/iPadOS L2TP/IPsec clients' IKEv1 proposals are used instead for the default. The weakest proposals that were not common to both Win10 and iOS were dropped, but all of the strongest ones were kept. So it should no longer be necessary to fill in the phase 1 and 2 algorithms in the IPsec Options dialog box.
 
 See _IPsec IKEv1 weak legacy algorithms and backwards compatibility_ in NetworkManager-l2tp's [README.md](https://github.com/nm-l2tp/NetworkManager-l2tp/blob/master/README.md) file for more details.
 
@@ -68,15 +68,18 @@ It may take a few minutes for the script to run to completion and the output sha
   SA=(Enc=AES Hash=SHA1 Auth=PSK Group=14:modp2048 KeyLength=128 LifeType=Seconds LifeDuration(4)=0x00007080
 ```
 
-From the above example script output, it would mean the following phase 1 & 2 algorithms options could be set in the IPsec dialog box advanced options:
+From the above example script output, it would mean the following phase 1 algorithms options could be set in the IPsec dialog box advanced options:
 
 * **Phase1 Algorithms:** aes128-sha1-modp2048,3des-sha1-modp1024
-* **Phase2 Algorithms:** aes128-sha1,3des-md5
+
+For phase 2 algorithms, it is recommended to use the following which are what Windows 10 and iOS use for phase 2:
+
+* **Phase2 Algorithms:** aes256-sha1,aes128-sha1,3des-sha1
 
 ### Overriding and not just supplementing the default cipher
 For strongSwan, but not Libreswan, in some cases you may need to put an exclamation mark (`!`) at the end of the phase 1 or 2 settings to override and not just supplement the default ciphers. For example, some Cisco Unity VPN servers may require:
 * **Phase1 Algorithms:** aes128-sha1-modp1024,3des-sha1-modp1024!
-* **Phase2 Algorithms:** aes128-sha1,3des-md5
+* **Phase2 Algorithms:** aes128-sha1,3des-md5!
 
 ## _"Layer 2 Tunneling Protocol (L2TP)"_ not showing up
 After installing NetworkManager-l2tp from either the source code or a prebuilt binary package, if "Layer 2 Tunnelling Protocol (L2TP)" does not show up when trying to add a VPN connection, try one of the following:
