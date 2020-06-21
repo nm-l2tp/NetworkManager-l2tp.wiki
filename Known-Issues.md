@@ -5,6 +5,7 @@
 * [_"Layer 2 Tunneling Protocol (L2TP)"_ not showing up](#layer-2-tunneling-protocol-l2tp-not-showing-up)
 * [Unable to save password](https://github.com/nm-l2tp/network-manager-l2tp/wiki/Known-Issues#unable-to-save-password)
 * [Unable to create or edit a L2TP VPN connection](#unable-to-create-or-edit-a-l2tp-vpn-connection)
+* [Libreswan algorithm modp1024 is not supported error](#libreswan-algorithm-modp1024-is-not-supported-error)
 * [Issue with blacklisting of L2TP kernel modules](#issue-with-blacklisting-of-l2tp-kernel-modules)
 * [Issue with not stopping system xl2tpd service](#issue-with-not-stopping-system-xl2tpd-service)
 * [Orphaned pppd process](#orphaned-pppd-process)
@@ -109,6 +110,22 @@ If you are using pre-build binary packages, please ensure you have installed the
 Could not load editor VPN plugin for 'org.freedesktop.NetworkManager.l2tp'
 (missing plugin file "/usr/lib64/NetworkManager/libnm-vpn-plugin-l2tp-editor.so").
 ```
+
+## Libreswan algorithm 'modp1024' is not supported error
+
+Extract from libreseswan-3.30 changes:
+* https://download.libreswan.org/CHANGES
+
+> * pluto: Disable support for DH2/modp1024 at compile time  [Paul]
+
+Extract from libreswan mailing list regarding DH2/modp1024 :
+* https://lists.libreswan.org/pipermail/swan/2020/003438.html
+
+> If you _really_ want you can enable it at compile time with USE_DH2=true
+> 
+> But everything that supports DH2 also supports DH5. We are pretty sure nationstates can successfully attack DH2. You really cannot expect to use crypto parameters that were already not the most secure TWENTY years ago to still keep working unmodified.
+
+With NetworkManager-l2tp 1.2.18 and >= 1.8.2, modp1024 was removed from the default phase 1 algorithms when Libreswan is detected. With these versions of the NetworkManager-l2tp source code, the `--enable-libreswan-dh2` configure switch can be used for older versions of Libreswan or versions of Libreswan built with `USE_DH2=true`.
 
 ## Issue with blacklisting of L2TP kernel modules
 
