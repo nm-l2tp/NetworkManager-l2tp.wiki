@@ -5,6 +5,7 @@
 * [_"Layer 2 Tunneling Protocol (L2TP)"_ not showing up](#layer-2-tunneling-protocol-l2tp-not-showing-up)
 * [Unable to save password](https://github.com/nm-l2tp/network-manager-l2tp/wiki/Known-Issues#unable-to-save-password)
 * [Unable to create or edit a L2TP VPN connection](#unable-to-create-or-edit-a-l2tp-vpn-connection)
+* [strongSwan no acceptable traffic selectors found](#strongswan-no-acceptable-traffic-selectors-found)
 * [Libreswan algorithm modp1024 is not supported error](#libreswan-algorithm-modp1024-is-not-supported-error)
 * [Issue with blacklisting of L2TP kernel modules](#issue-with-blacklisting-of-l2tp-kernel-modules)
 * [Issue with not stopping system xl2tpd service](#issue-with-not-stopping-system-xl2tpd-service)
@@ -109,6 +110,35 @@ If you are using pre-build binary packages, please ensure you have installed the
 ```
 Could not load editor VPN plugin for 'org.freedesktop.NetworkManager.l2tp'
 (missing plugin file "/usr/lib64/NetworkManager/libnm-vpn-plugin-l2tp-editor.so").
+```
+
+## strongSwan no acceptable traffic selectors found
+
+If you are using strongSwan and see `no acceptable traffic selectors found` error in the `journalctl` output (or elsewhere), then you are having IKEv1 Cisco Unity Extension issues caused by the strongSwan unity plugin.
+
+Chromebooks use strongSwan for L2TP/IPsec, extract from [chromium bug# 707139](https://bugs.chromium.org/p/chromium/issues/detail?id=707139) which is also applicable to most Linux distributions :
+
+> Disable USE flag for strongSwan unity plugin
+> 
+> During the strongSwan 5.5.0 upgrade, the unity plugin got enabled because it is on by default in new strongSwan builds.  But this plugin has a known issue that breaks transport mode, resulting in a regression when interoperating with certain VPN gateways.  Disable the unity plugin until this is fixed.  We never need Split-Include for transport mode anyway, and we do not currently support tunnel mode.
+
+Rather than rebuilding strongSwan without the unity plugin, a workaround to disable the unity plugin is to edit the `/etc/strongswan.d/charon.conf` file to uncomment the `# cisco_unity = no` line like so:
+
+```sh
+# Send Cisco Unity vendor ID payload (IKEv1 only).
+cisco_unity = no
+```
+
+and create or modify `/etc/strongswan.d/charon/unity.conf` so that it contains:
+
+```sh
+unity {
+
+    # Whether to load the plugin. Can also be an integer to increase the
+    # priority of this plugin.
+    load = no
+
+}
 ```
 
 ## Libreswan algorithm 'modp1024' is not supported error
