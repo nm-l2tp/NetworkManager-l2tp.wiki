@@ -49,7 +49,10 @@ Issue the following to install NetworkManager-l2tp and its GNOME companion packa
     sudo yum install NetworkManager-l2tp NetworkManager-l2tp-gnome
 
 ## Ubuntu and Mint
-#### Ubuntu 17.10 and later, Mint 19 and later
+#### Ubuntu 18.04 and later, Mint 19 and later
+Optionally add the PPA (which has newer versions of network-manager-l2tp packages) from :
+* https://launchpad.net/~nm-l2tp/+archive/ubuntu/network-manager-l2tp
+
 Issue the following to install network-manager-l2tp and its GNOME companion package :
 
     sudo apt install network-manager-l2tp network-manager-l2tp-gnome
@@ -91,7 +94,7 @@ If you wish to switch from strongswan to libreswan for the IPsec support, issue:
 
 ## Arch Linux
 
-networkmanager-l2tp package can be found in [Arch community repository](https://wiki.archlinux.org/title/official_repositories) :
+networkmanager-l2tp package can be found in the Arch [community repository](https://wiki.archlinux.org/title/official_repositories) :
 * https://archlinux.org/packages/community/x86_64/networkmanager-l2tp/
 
 ## openSUSE
