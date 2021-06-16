@@ -91,8 +91,8 @@ If you wish to switch from strongswan to libreswan for the IPsec support, issue:
 
 ## Arch Linux
 
-networkmanager-l2tp package can be found in [Arch User Repository (AUR)](https://wiki.archlinux.org/index.php/Arch_User_Repository) :
-* https://aur.archlinux.org/packages/networkmanager-l2tp
+networkmanager-l2tp package can be found in [Arch community repository](https://wiki.archlinux.org/title/official_repositories) :
+* https://archlinux.org/packages/community/x86_64/networkmanager-l2tp/
 
 ## openSUSE
 
