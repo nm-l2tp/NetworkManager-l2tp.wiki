@@ -83,7 +83,7 @@ With Ubuntu 16.04 and later, if you wish to switch from strongswan to libreswan 
     sudo apt install libreswan
 
 ## Debian
-#### Debian Sid
+#### Debian 10 or later
 Issue the following to install network-manager-l2tp and its GNOME companion package :
 
     sudo apt install network-manager-l2tp network-manager-l2tp-gnome
