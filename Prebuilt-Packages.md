@@ -13,10 +13,10 @@ Issue the following to install NetworkManager-l2tp and its GNOME companion packa
 
     sudo dnf install NetworkManager-l2tp NetworkManager-l2tp-gnome
 
-If you wish to switch from libreswan to strongswan for the IPsec support with this VPN plugin, first uninstall libreswan then install strongswan:
+If you wish to switch from libreswan to strongswan for the IPsec support with this VPN plugin, first install strongswan and the uninstall libreswan:
 
-    sudo rpm -e libreswan
     sudo dnf install strongswan
+    sudo rpm -e libreswan
 
 ## Red Hat Enterprise Linux 8 and CentOS 8
 
@@ -49,17 +49,13 @@ Issue the following to install NetworkManager-l2tp and its GNOME companion packa
     sudo yum install NetworkManager-l2tp NetworkManager-l2tp-gnome
 
 ## Ubuntu and Mint
-#### Ubuntu 18.04 and later, Mint 19 and later
+
 Optionally add the PPA (which has newer versions of network-manager-l2tp packages) from :
 * https://launchpad.net/~nm-l2tp/+archive/ubuntu/network-manager-l2tp
 
 Issue the following to install network-manager-l2tp and its GNOME companion package :
 
     sudo apt install network-manager-l2tp network-manager-l2tp-gnome
-
-To avoid Ubuntu bug [LP#1778946](https://bugs.launchpad.net/ubuntu/+source/network-manager/+bug/1778946) which breaks DNS resolution after disconnecting the VPN connection, install the resolvconf package :
-
-    sudo apt install resolvconf
 
 If you wish to switch from strongswan to libreswan for the IPsec support, issue:
 
